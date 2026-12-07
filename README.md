@@ -1,49 +1,67 @@
 # MEDNEXUS
+### Predictive medicine supply intelligence
 
-**AI-Powered Predictive Medicine Supply Intelligence Platform & Interactive Healthcare Digital Twin**
+A research-oriented decision-support prototype for anticipating medicine shortages, expiry exposure and supply interventions. All included facility and demand records are simulated. No orders are executed automatically.
 
-> **Research Prototype Notice:** MEDNEXUS is a simulated research prototype using synthetic healthcare supply-chain data. It is **not** a clinically validated operational system.
+![Network study](frontend/public/studies/twin.jpg)
 
-## Mission
-Prevent essential medicine shortages before they occur through predictive analytics, batch-level expiry intelligence, constrained medicine redistribution, intelligent procurement planning, and counterfactual crisis simulations.
+## Architecture
 
-## Current Status: Phase 3 (Predictive Stockout Intelligence & Probabilistic Forecasting)
-- **Phase 1 (Preserved):** Repository structure, Python 3.12 `backend/.venv`, FastAPI + CORS (`8000`), React + Vite + TypeScript minimal status client (`5173`), Windows startup scripts, `/api/v1/health`.
-- **Phase 2 (Preserved):** Deterministic synthetic Kolkata healthcare network (`25` simulated facilities, `100` essential medicines, `10` suppliers, `258` routes, `6` crisis scenarios, batch FEFO inventory, normalized native SQLite persistence, scientific validator).
-- **Phase 3 (Active):** Leakage-safe 42-feature engineering, global multi-horizon forecasting (`RandomForestRegressor`, `HistGradientBoostingRegressor`, Quantile `HistGradientBoostingRegressor` $q_{10}/q_{50}/q_{90}$) vs `SeasonalNaive` and `Croston-SBA`, rolling-origin evaluation, Monte Carlo FEFO stockout simulation (`7d/14d/30d`), deterministic explainability, and configurable network risk prioritization.
-
-## Documentation
-- [System Architecture](file:///c:/Users/Oishi/OneDrive/Desktop/MEDNEXUS/docs/ARCHITECTURE.md)
-- [Data Dictionary](file:///c:/Users/Oishi/OneDrive/Desktop/MEDNEXUS/docs/DATA_DICTIONARY.md)
-- [Data Generation Methodology](file:///c:/Users/Oishi/OneDrive/Desktop/MEDNEXUS/docs/DATA_GENERATION_METHODOLOGY.md)
-- [Forecasting Methodology](file:///c:/Users/Oishi/OneDrive/Desktop/MEDNEXUS/docs/FORECASTING_METHODOLOGY.md)
-- [Model Card](file:///c:/Users/Oishi/OneDrive/Desktop/MEDNEXUS/docs/MODEL_CARD.md)
-
-## Setup, Training & Verification (Windows)
-
-### 1. Generate Dataset (Demo or Research)
-From `backend/`:
-```cmd
-.venv\Scripts\python.exe -m app.data_engine.cli --preset demo --seed 42 --validate
-.venv\Scripts\python.exe -m app.data_engine.cli --preset research --seed 42 --validate
+```mermaid
+flowchart LR
+ A[Seeded synthetic inventory] --> B[SQLite batch and demand ledger]
+ B --> C[Temporal forecasting and uncertainty]
+ C --> D[Monte Carlo stockout risk]
+ C --> E[FEFO and MILP redistribution]
+ E --> F[Shared capacity and budget allocation]
+ F --> G[Counterfactual replay]
+ D --> H[React digital twin]
+ G --> H
+ H --> I[Human review]
 ```
 
-### 2. Train & Evaluate Forecasting Models
-From `backend/`:
-```cmd
-.venv\Scripts\python.exe -m app.modules.predictive_stockout.cli --mode demo --seed 42
-.venv\Scripts\python.exe -m app.modules.predictive_stockout.cli --mode research --seed 42
+## Reproduce locally (Windows PowerShell)
+
+Use Python 3.12 and Node.js. From the repository root:
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m app.data_engine.cli --preset demo --seed 42 --validate
+.\.venv\Scripts\python.exe -m app.modules.predictive_stockout.cli --mode demo --seed 42
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 18000
 ```
 
-### 3. Run Automated Scientific & API Tests
-From `backend/`:
-```cmd
-.venv\Scripts\python.exe -m pytest -v
+In another terminal from the root:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
 ```
 
-### 4. Phase 3 REST API Endpoints (`/api/v1`)
-- `GET /models/status`, `POST /models/train`, `GET /models/jobs/{job_id}`, `GET /models/evaluation`
-- `GET /forecasts/medicine/{facility_id}/{medicine_id}?horizon_days=14`
-- `GET /forecasts/uncertainty/{facility_id}/{medicine_id}?horizon_days=14`
-- `GET /forecasts/explain/{facility_id}/{medicine_id}?horizon_days=14`
-- `GET /risk/facility/{facility_id}`, `GET /risk/network`
+Open http://127.0.0.1:5173. API schema: http://127.0.0.1:18000/docs. Generated databases and trained models are excluded from Git.
+
+## Evidence
+
+The demo preset generates 225,000 daily records; the research preset generates 912,500, across 25 simulated facilities and 100 medicines. Research validation WAPE was 0.6662 for histogram gradient boosting versus 0.8666 for seasonal naive (23.1% relative reduction); held-out WAPE was 0.6960. These are forecasting errors, not clinical accuracy. In one 1.5x demand replay, fulfilled units rose from 800.14 to 1298.66, with conservation residuals below 1e-9. A three-medicine allocation spent INR 9996.34 of INR 10000. These are synthetic demonstrations, not measured healthcare outcomes.
+
+## API examples
+
+- `/api/v1/risk/network?horizon_days=14&limit=5`
+- `/api/v1/intelligence/medicine/MED-001?horizon_days=14`
+- `/api/v1/intelligence/parallel/MED-001?horizon_days=14&surge=1.5`
+- `/api/v1/intelligence/joint?medicines=MED-001,MED-002,MED-003&horizon_days=14&budget=10000`
+
+## External data readiness
+
+[CSV template](docs/inventory-template.csv) supports aggregate daily inventory validation. From backend run `python -m app.modules.supply_intelligence.import_validation ../docs/inventory-template.csv` using the project virtual environment. Validation is read-only; it does not replace the simulation database or retrain models. Do not include patient identifiers. Production integration requires facility and medicine mapping, batch expiry records, historical continuity checks and expert validation.
+
+## Tests and limitations
+
+Run `python -m pytest -q` in the backend virtual environment. With the server running, execute `scripts/verify-final.ps1` from the root for live budget and conservation checks. Single-medicine redistribution uses MILP; joint allocation is conservative priority-based, not globally optimal. Procurement budgets exclude transport. Crisis replay assumes successful proposed arrivals and does not reoptimize under surge. Human review is required. Not for clinical use.
+
+## Technical documentation
+
+[Architecture](docs/ARCHITECTURE.md) | [Data dictionary](docs/DATA_DICTIONARY.md) | [Generation methodology](docs/DATA_GENERATION_METHODOLOGY.md) | [Forecasting](docs/FORECASTING_METHODOLOGY.md) | [Model card](docs/MODEL_CARD.md)

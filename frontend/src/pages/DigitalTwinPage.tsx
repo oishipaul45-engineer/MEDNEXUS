@@ -1,6 +1,10 @@
+function projectToScene(lat: number, lon: number): [number, number, number] {
+  return [(lon - 88.36) * 102 * 1.15, 0, -(lat - 22.55) * 111 * 1.15];
+}
+
 import { Box, Map as MapIcon, Search } from 'lucide-react';
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
-import { projectToScene, type FacilityNodeMeta } from '../components/DigitalTwin3D';
+import type { FacilityNodeMeta } from '../components/DigitalTwin3D';
 import { DigitalTwinGeoMap } from '../components/DigitalTwinGeoMap';
 import { PageHeader, RiskPill, StateFeedback, type AppRouteId } from '../components/EditorialPrimitives';
 import { apiClient } from '../services/apiClient';
@@ -15,6 +19,25 @@ import type {
 const DigitalTwin3D = lazy(() =>
   import('../components/DigitalTwin3D').then((m) => ({ default: m.DigitalTwin3D })),
 );
+
+async function loadAllNetworkRisks(signal: AbortSignal) {
+  const items: RiskItemRecord[] = [];
+  let offset = 0;
+  while (true) {
+    const page = await apiClient.getNetworkRisk({
+      horizon_days: 14,
+      limit: 500,
+      offset
+    }, signal);
+    items.push(...page.items);
+    offset += page.items.length;
+    if (offset >= page.total) break;
+    if (!page.items.length) {
+      throw new Error('Incomplete network risk coverage');
+    }
+  }
+  return items;
+}
 
 export function DigitalTwinPage({
   onInspectForecast,
@@ -48,14 +71,14 @@ export function DigitalTwinPage({
       apiClient.getFacilities(50, 0, ctrl.signal),
       apiClient.getMedicines(100, 0, ctrl.signal),
       apiClient.getTransportationRoutes(500, 0, ctrl.signal),
-      apiClient.getNetworkRisk({ horizon_days: 14, limit: 500 }, ctrl.signal),
-      apiClient.getNetworkRisk({ horizon_days: 14, limit: 500, offset: 500 }, ctrl.signal),
+      loadAllNetworkRisks(ctrl.signal),
+
     ])
-      .then(([facRes, medRes, rteRes, r1, r2]) => {
+      .then(([facRes, medRes, rteRes, allRisks]) => {
         setFacilities(facRes.items);
         setMedicines(medRes.items);
         setRoutes(rteRes.items);
-        setNetworkRisks([...r1.items, ...r2.items]);
+        setNetworkRisks(allRisks);
         setError(null);
       })
       .catch((err) => {
@@ -218,7 +241,7 @@ export function DigitalTwinPage({
                 <option value="ALL">Peak Facility Risk (All Medicines)</option>
                 {medicines.map((m) => (
                   <option key={m.medicine_id} value={m.medicine_id}>
-                    {m.medicine_id} — {m.generic_name}
+                    {m.medicine_id} Ã¢â‚¬â€ {m.generic_name}
                   </option>
                 ))}
               </select>
@@ -310,7 +333,7 @@ export function DigitalTwinPage({
                   <span style={{ width: 10, height: 10, background: 'var(--surgical)', display: 'inline-block' }} /> Low Risk / Covered
                 </span>
                 <span className="mono-tag">
-                  VISIBLE: {nodes.length} FACILITIES · {filteredRoutes.length} ROUTES · DRAG TO ROTATE / SCROLL TO ZOOM
+                  VISIBLE: {nodes.length} FACILITIES Ã‚Â· {filteredRoutes.length} ROUTES Ã‚Â· DRAG TO ROTATE / SCROLL TO ZOOM
                 </span>
               </div>
             </div>
@@ -328,13 +351,13 @@ export function DigitalTwinPage({
               ) : (
                 <div>
                   <div className="mono-tag" style={{ color: 'var(--vermilion)' }}>
-                    {selectedFacility.facility_id} · {selectedFacility.facility_type.toUpperCase()}
+                    {selectedFacility.facility_id} Ã‚Â· {selectedFacility.facility_type.toUpperCase()}
                   </div>
                   <h2 style={{ margin: '0.35rem 0 0.4rem', fontSize: '1.2rem', lineHeight: 1.25 }}>
                     {selectedFacility.name}
                   </h2>
                   <div className="mono-tag" style={{ marginBottom: '0.9rem' }}>
-                    {selectedFacility.zone} · {selectedFacility.latitude.toFixed(4)}°N, {selectedFacility.longitude.toFixed(4)}°E
+                    {selectedFacility.zone} Ã‚Â· {selectedFacility.latitude.toFixed(4)}Ã‚Â°N, {selectedFacility.longitude.toFixed(4)}Ã‚Â°E
                   </div>
 
                   <div
@@ -359,7 +382,7 @@ export function DigitalTwinPage({
                     </div>
                     <div>
                       <span className="mono-tag">COLD CHAIN</span>
-                      <div className="mono-value" style={{ fontWeight: 600 }}>{selectedFacility.cold_chain_capable ? '2–8°C Capable' : 'Ambient Only'}</div>
+                      <div className="mono-value" style={{ fontWeight: 600 }}>{selectedFacility.cold_chain_capable ? '2Ã¢â‚¬â€œ8Ã‚Â°C Capable' : 'Ambient Only'}</div>
                     </div>
                     <div>
                       <span className="mono-tag">ACTIVE BATCHES</span>
@@ -394,7 +417,7 @@ export function DigitalTwinPage({
                               {item.generic_name}
                             </div>
                             <div className="mono-tag" style={{ fontSize: '0.66rem' }}>
-                              AVAIL {item.current_available_inventory} · PROB {(item.probability_of_stockout * 100).toFixed(0)}% · SCORE {item.risk_score}
+                              AVAIL {item.current_available_inventory} Ã‚Â· PROB {(item.probability_of_stockout * 100).toFixed(0)}% Ã‚Â· SCORE {item.risk_score}
                             </div>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
