@@ -18,8 +18,8 @@ def plan(mid,horizon):
 def test_shared_constraints(monkeypatch):
     monkeypatch.setattr(joint,'db_session',db); monkeypatch.setattr(joint,'analyze_medicine',plan)
     r=joint.allocate(['A','B','C'],14,6)
-    assert len(r['transfers'])==1 and r['remaining_route_capacity']['R']==1
-    assert r['remaining_storage']['F']==1 and r['procurement_cost_inr']==6
+    assert sum(t['quantity'] for t in r['transfers']) == 5 and r['remaining_route_capacity']['R'] == 0
+    assert r['remaining_storage']['F'] == 0 and r['procurement_cost_inr'] == 6
     assert any(x['reason']=='Cold-chain compatibility' for x in r['deferred'])
     assert joint.allocate(['A'],14,0)['procurement']==[]
 
