@@ -1,7 +1,46 @@
 import { useState, useRef } from 'react';
 import './cortex.css';
 
-type Props = { facility: string; medicine: string };
+function formatEvidence(value: unknown, depth = 0): string {
+  if (value === null || value === undefined) return 'Unavailable';
+  if (typeof value === 'number') {
+    return Number.isInteger(value) ? String(value) : value.toFixed(3);
+  }
+  if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+  if (typeof value !== 'object') return String(value);
+  if (depth > 6) return 'See source evidence';
+  if (Array.isArray(value)) {
+    if (!value.length) return 'None';
+    return value.slice(0, 15).map((v, i) =>
+      `${i + 1}. ${formatEvidence(v, depth + 1)}`
+    ).join('\n') + (value.length > 15 ? '\nAdditional records available in source sector.' : '');
+  }
+  return Object.entries(value).map(([key, v]) => {
+    const label = key.replace(/_/g, ' ').replace(/^./, c => c.toUpperCase());
+    const formatted = formatEvidence(v, depth + 1);
+    return `${label}: ${typeof v === 'object' && v !== null ? '\n' : ''}${formatted}`;
+  }).join('\n');
+}
+
+function downloadInvestigation(answer: string) {
+  const report = [
+    'MEDNEXUS / CORTEX',
+    'INTELLIGENCE INVESTIGATION REPORT',
+    new Date().toISOString(),
+    '',
+    answer,
+    '',
+    'Simulated research evidence. Human review required.'
+  ].join('\n');
+  const url = URL.createObjectURL(new Blob([report], {type:'text/plain;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'MEDNEXUS-CORTEX-report.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+ type Props = { facility: string; medicine: string };
 
 export default function Cortex({facility, medicine}: Props) {
   const [open, setOpen] = useState(false);
@@ -31,20 +70,20 @@ export default function Cortex({facility, medicine}: Props) {
       const text = q.toLowerCase();
       if (/surge|crisis|double|stress|intervention/.test(text)) {
         const d = await read(`/intelligence/parallel/${medicine}?horizon_days=14&surge=2`);
-        result = `PARALLEL REALITY\nDemand stress: 2x\nBaseline fulfilled: ${Number(d.baseline_ledger?.fulfilled ?? 0).toFixed(1)} units\nIntervention fulfilled: ${Number(d.intervention_ledger?.fulfilled ?? 0).toFixed(1)} units\nAvoided shortage: ${JSON.stringify(d.avoided)}\nThis scenario assumes proposed replenishment arrives successfully.`;
+        result = `PARALLEL REALITY\nDemand stress: 2x\nBaseline fulfilled: ${formatEvidence(d.baseline_ledger?.fulfilled)} units\nIntervention fulfilled: ${formatEvidence(d.intervention_ledger?.fulfilled)} units\nAvoided shortage: ${formatEvidence(d.avoided)}\nThis scenario assumes proposed replenishment arrives successfully.`;
       } else if (/budget|allocate|allocation/.test(text)) {
         const d = await read(`/intelligence/joint?medicines=${medicine}&horizon_days=14&budget=${budget}`);
-        result = 'BUDGET ALLOCATION\n' + JSON.stringify(d, null, 2);
+        result = 'BUDGET ALLOCATION\n' + formatEvidence(d);
       } else if (/expiry|redistribut|procure|transfer|replenish/.test(text)) {
         const d = await read(`/intelligence/medicine/${medicine}?horizon_days=14`);
         result = `SUPPLY INTELLIGENCE\nMedicine: ${d.medicine_name}\nProposed transfers: ${d.summary?.proposed_transfer_units} units\nExpected expiry: ${d.summary?.expected_expiry_units} units\nRecommended procurement: ${d.summary?.recommended_procurement_units} units\nSolver: ${d.solver_status}\n${(d.limitations ?? []).join('\n')}`;
       } else if (/network|urgent|hospital|priority/.test(text)) {
         const d = await read('/risk/network?horizon_days=14&limit=5');
-        result = 'NETWORK PRIORITIES\n' + JSON.stringify(d.items ?? d, null, 2);
+        result = 'NETWORK PRIORITIES\n' + formatEvidence(d.items ?? d);
       } else if (/risk|shortage|forecast|why|stockout/.test(text)) {
         const d = await read(`/forecasts/medicine/${facility}/${medicine}?horizon_days=14`);
         const e = await read(`/forecasts/explain/${facility}/${medicine}?horizon_days=14`);
-        result = 'FORECAST EVIDENCE\n' + JSON.stringify(d, null, 2) + '\nEXPLANATION\n' + JSON.stringify(e, null, 2);
+        result = 'FORECAST EVIDENCE\n' + formatEvidence(d) + '\nEXPLANATION\n' + formatEvidence(e);
       } else {
         result = 'I can investigate stockout risk, network priorities, expiry, redistribution, procurement, budget allocation and demand stress. Please choose one of these topics.';
       }
@@ -103,7 +142,13 @@ export default function Cortex({facility, medicine}: Props) {
       <pre className="cx-answer" aria-live="polite" aria-busy={busy}>
         {busy?'Retrieving computational evidence...':answer||'Choose an investigation to begin.'}
       </pre>
-      <small>Deterministic assistant. No external LLM. No clinical advice.</small>
+      {answer && !busy && <div className="cx-report-actions">
+  <button onClick={()=>downloadInvestigation(answer)}>
+    Export investigation
+  </button>
+  <button onClick={()=>setAnswer('')}>Clear report</button>
+</div>}
+<small>Evidence-driven assistant / Simulated research / Human review required</small>
     </section>}
   </>;
 }

@@ -125,3 +125,27 @@
   .cx-orbit,.cx-core{animation:none!important}
 }
 
+
+.cx-report-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:14px 0;
+}
+.cx-report-actions button{
+  flex:1;
+  border:1px solid #b98165;
+  padding:12px;
+  font-size:11px;
+}
+.cx-answer{
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  line-height:1.9;
+  border-left:3px solid #b98165;
+  border-radius:6px;
+}
+.cx-panel{
+  max-height:min(75vh,calc(100dvh - 150px));
+}
+
