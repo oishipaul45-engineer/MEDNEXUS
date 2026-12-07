@@ -270,7 +270,7 @@ export function DigitalTwinPage({
                 <option value="ALL">Peak Facility Risk (All Medicines)</option>
                 {medicines.map((m) => (
                   <option key={m.medicine_id} value={m.medicine_id}>
-                    {m.medicine_id} Ã¢â‚¬â€ {m.generic_name}
+                    {m.medicine_id}  /  {m.generic_name}
                   </option>
                 ))}
               </select>
@@ -362,7 +362,7 @@ export function DigitalTwinPage({
                   <span style={{ width: 10, height: 10, background: 'var(--surgical)', display: 'inline-block' }} /> Low Risk / Covered
                 </span>
                 <span className="mono-tag">
-                  VISIBLE: {nodes.length} FACILITIES Ã‚Â· {filteredRoutes.length} ROUTES Ã‚Â· DRAG TO ROTATE / SCROLL TO ZOOM
+                  VISIBLE: {nodes.length} FACILITIES  /  {filteredRoutes.length} ROUTES  /  DRAG TO ROTATE / SCROLL TO ZOOM
                 </span>
               </div>
             </div>
@@ -380,13 +380,13 @@ export function DigitalTwinPage({
               ) : (
                 <div>
                   <div className="mono-tag" style={{ color: 'var(--vermilion)' }}>
-                    {selectedFacility.facility_id} Ã‚Â· {selectedFacility.facility_type.toUpperCase()}
+                    {selectedFacility.facility_id}  /  {selectedFacility.facility_type.toUpperCase()}
                   </div>
                   <h2 style={{ margin: '0.35rem 0 0.4rem', fontSize: '1.2rem', lineHeight: 1.25 }}>
                     {selectedFacility.name}
                   </h2>
                   <div className="mono-tag" style={{ marginBottom: '0.9rem' }}>
-                    {selectedFacility.zone} Ã‚Â· {selectedFacility.latitude.toFixed(4)}Ã‚Â°N, {selectedFacility.longitude.toFixed(4)}Ã‚Â°E
+                    {selectedFacility.zone}  /  {selectedFacility.latitude.toFixed(4)} / N, {selectedFacility.longitude.toFixed(4)} / E
                   </div>
 
                   <div
@@ -411,7 +411,7 @@ export function DigitalTwinPage({
                     </div>
                     <div>
                       <span className="mono-tag">COLD CHAIN</span>
-                      <div className="mono-value" style={{ fontWeight: 600 }}>{selectedFacility.cold_chain_capable ? '2Ã¢â‚¬â€œ8Ã‚Â°C Capable' : 'Ambient Only'}</div>
+                      <div className="mono-value" style={{ fontWeight: 600 }}>{selectedFacility.cold_chain_capable ? '2-8\u00B0C Capable' : 'Ambient Only'}</div>
                     </div>
                     <div>
                       <span className="mono-tag">ACTIVE BATCHES</span>
@@ -446,7 +446,7 @@ export function DigitalTwinPage({
                               {item.generic_name}
                             </div>
                             <div className="mono-tag" style={{ fontSize: '0.66rem' }}>
-                              AVAIL {item.current_available_inventory} Ã‚Â· PROB {(item.probability_of_stockout * 100).toFixed(0)}% Ã‚Â· SCORE {item.risk_score}
+                              AVAIL {item.current_available_inventory}  /  PROB {(item.probability_of_stockout * 100).toFixed(0)}%  /  SCORE {item.risk_score}
                             </div>
                           </div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
