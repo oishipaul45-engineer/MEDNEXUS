@@ -50,6 +50,7 @@ export function DigitalTwinPage({
   const [routes, setRoutes] = useState<TransportationRouteRecord[]>([]);
   const [networkRisks, setNetworkRisks] = useState<RiskItemRecord[]>([]);
   const [loading, setLoading] = useState(true);
+  const [riskStatus, setRiskStatus] = useState('Loading risk overlays in background...');
   const [error, setError] = useState<string | null>(null);
 
   const [viewMode, setViewMode] = useState<'3d' | 'geo'>('geo');
@@ -71,21 +72,21 @@ export function DigitalTwinPage({
       apiClient.getFacilities(50, 0, ctrl.signal),
       apiClient.getMedicines(100, 0, ctrl.signal),
       apiClient.getTransportationRoutes(500, 0, ctrl.signal),
-      loadAllNetworkRisks(ctrl.signal),
+
 
     ])
-      .then(([facRes, medRes, rteRes, allRisks]) => {
+      .then(([facRes, medRes, rteRes]) => {
         setFacilities(facRes.items);
         setMedicines(medRes.items);
         setRoutes(rteRes.items);
-        setNetworkRisks(allRisks);
+
         setError(null);
       })
       .catch((err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setError(err instanceof Error ? err.message : 'Failed to load digital twin network.');
       })
-      .finally(() => setLoading(false));
+      .finally(() => { if (!ctrl.signal.aborted) setLoading(false); });
     return () => ctrl.abort();
   }, []);
 
@@ -108,6 +109,26 @@ export function DigitalTwinPage({
     return () => ctrl.abort();
   }, [selectedFacilityId]);
 
+  useEffect(() => {
+    if (loading || error) return;
+
+    const ctrl = new AbortController();
+
+    loadAllNetworkRisks(ctrl.signal)
+      .then(items => {
+        if (!ctrl.signal.aborted) {
+          setNetworkRisks(items);
+          setRiskStatus('');
+        }
+      })
+      .catch(() => {
+        if (!ctrl.signal.aborted) {
+          setRiskStatus('Risk overlays unavailable. Facility locations remain available.');
+        }
+      });
+
+    return () => ctrl.abort();
+  }, [loading, error]);
   const nodes: FacilityNodeMeta[] = useMemo(() => {
     const riskMap = new Map<string, { score: number; tier: 'critical' | 'high' | 'moderate' | 'low'; prob: number }>();
     for (const r of networkRisks) {
@@ -183,6 +204,14 @@ export function DigitalTwinPage({
       />
 
       <StateFeedback loading={loading} error={error} />
+
+      {!loading && !error && riskStatus && (
+        <div className="panel" role="status"
+          style={{marginBottom:'1rem',padding:'0.8rem'}}>
+          {riskStatus}
+          {' '}Risk colours are provisional, not confirmed low-risk classifications.
+        </div>
+      )}
 
       {!loading && !error && (
         <>
