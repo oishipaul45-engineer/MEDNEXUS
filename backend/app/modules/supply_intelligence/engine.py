@@ -1,4 +1,4 @@
-﻿"""MEDNEXUS constrained supply intelligence."""
+"""MEDNEXUS constrained supply intelligence."""
 
 from datetime import date
 import math
@@ -14,6 +14,9 @@ from app.modules.predictive_stockout.service import (
 from app.modules.predictive_stockout.models import predict_pair_horizon
 
 
+from app.core.computation_cache import ttl_cache
+
+@ttl_cache(seconds=60, maxsize=32)
 def analyze_medicine(medicine_id: str, horizon: int = 14):
     if not 7 <= horizon <= 30:
         raise ValueError("Horizon must be between 7 and 30 days.")
