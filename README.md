@@ -8,7 +8,9 @@
 
 [![Live demo](https://img.shields.io/badge/LIVE_DEMO-Explore_MEDNEXUS-873c32?style=for-the-badge)](https://mednexus-zww3.onrender.com/) [![Python](https://img.shields.io/badge/Python-3.12-315b4c?style=for-the-badge&logo=python&logoColor=white)](https://python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Intelligence-00897B?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/React-TypeScript-315b4c?style=for-the-badge&logo=react)](https://react.dev/)
 
-**PromptWars × Technical Community University | AI-driven medicine supply intelligence**
+**🏆 PromptWars × Technical Community University | AI-driven medicine supply intelligence**
+
+![Research](https://img.shields.io/badge/DATA-SIMULATED-b87949?style=flat-square) ![Optimization](https://img.shields.io/badge/SOLVER-SciPy_MILP-315b4c?style=flat-square) ![Auth](https://img.shields.io/badge/Auth-Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white) ![Deployment](https://img.shields.io/badge/Deployment-Render-38251d?style=flat-square&logo=render)
 
 [Live workspace](https://mednexus-zww3.onrender.com/) · [Scientific results](#scientific-evidence) · [Architecture](#architecture) · [Run locally](#run-locally) · [API](#api-reference)
 
@@ -18,7 +20,7 @@
 
 </div>
 
-## The problem
+## 🩺 The problem
 
 A medicine can be unavailable in one hospital while surplus stock sits elsewhere. Expiry, uncertain demand and supplier delays turn fragmented inventory into preventable supply failures. Conventional dashboards describe inventory; MEDNEXUS investigates what may happen next and what can feasibly be done about it.
 
@@ -26,7 +28,13 @@ A medicine can be unavailable in one hospital while surplus stock sits elsewhere
 
 > **Research scope:** all healthcare records and facilities are simulated. No physical intervention, clinical recommendation or real procurement is executed.
 
-## The network at a glance
+## 🌐 The network at a glance
+
+<div align="center">
+
+![Facilities](https://img.shields.io/badge/FACILITIES-25-315b4c?style=for-the-badge) ![Medicines](https://img.shields.io/badge/MEDICINES-100-873c32?style=for-the-badge) ![Records](https://img.shields.io/badge/RESEARCH_RECORDS-912500-b87949?style=for-the-badge)
+
+</div>
 
 | 25 facilities | 100 medicines | 258 directed routes | 10 suppliers |
 |:---:|:---:|:---:|:---:|
@@ -34,26 +42,28 @@ A medicine can be unavailable in one hospital while surplus stock sits elsewhere
 | **225,000** | **912,500** | **42** | **6** |
 | Demo daily records | Research daily records | Causal forecasting features | Synthetic crisis scenarios |
 
-## Eight intelligence sectors, one connected workspace
+## 🧭 Eight intelligence sectors, one connected workspace
 
 | Sector | Intelligence | Decision supported |
 |---|---|---|
-| **01 · NEXUS** | Interactive geographic and 3D digital twin | Where are vulnerable facilities and supply corridors? |
-| **02 · ORACLE** | Demand forecasts, uncertainty and stockout risk | What may run out, and when? |
-| **03 · CHRONOS** | Batch expiry and financial exposure | Which inventory may expire unused? |
-| **04 · FLUX** | Integer redistribution and joint allocation | Where can stock move within shared constraints? |
-| **05 · ORIGIN** | Procurement quantities and supplier lead times | What needs replenishment? |
-| **06 · PARADOX** | Counterfactual replay and adaptive crisis analysis | How might intervention change a stressed future? |
-| **07 · SENTINEL** | Explainable risk investigation and Decision Passport | What evidence supports the recommendation? |
-| **08 · AXIOM** | Model evaluation and scientific evidence | How reliable is the underlying methodology? |
+| **🌐 01 · NEXUS** | Interactive geographic and 3D digital twin | Where are vulnerable facilities and supply corridors? |
+| **🔮 02 · ORACLE** | Demand forecasts, uncertainty and stockout risk | What may run out, and when? |
+| **⏳ 03 · CHRONOS** | Batch expiry and financial exposure | Which inventory may expire unused? |
+| **🔀 04 · FLUX** | Integer redistribution and joint allocation | Where can stock move within shared constraints? |
+| **📦 05 · ORIGIN** | Procurement quantities and supplier lead times | What needs replenishment? |
+| **🌪️ 06 · PARADOX** | Counterfactual replay and adaptive crisis analysis | How might intervention change a stressed future? |
+| **🛡️ 07 · SENTINEL** | Explainable risk investigation and Decision Passport | What evidence supports the recommendation? |
+| **🔬 08 · AXIOM** | Model evaluation and scientific evidence | How reliable is the underlying methodology? |
 
-### CORTEX 2.0 — computational copilot
+### 🧠 CORTEX 2.0 — computational copilot
 
 CORTEX translates supported natural-language patterns into live API investigations, retains selected conversation parameters and exports evidence reports. It supports budget comparisons, medicine IDs, forecast horizons, expiry investigations and demand stress. It is a structured intent-based assistant, not a generative LLM.
 
 Try `Budget 25000 for MED-001 and MED-002`, followed by `What if we reduce the budget to 10000?`, or `Simulate 2x demand stress for 14 days`. Standard joint budget allocation and adaptive crisis allocation are separate computational workflows.
 
-## Architecture
+<a name="architecture"></a>
+
+## 🏗️ Architecture
 
 ```mermaid
 flowchart TD
@@ -90,21 +100,21 @@ flowchart TD
 | Authentication | Supabase email/password, session management and recovery |
 | Reliability | Bounded TTL cache, pytest, GitHub Actions configuration |
 
-## How the intelligence works
+## ⚙️ How the intelligence works
 
-### 1. Forecast before stockout
+### 🔮 1. Forecast before stockout
 
 Chronological training and evaluation avoid random mixing of future and past observations. Candidate demand models are selected using validation error. Forecast uncertainty feeds stockout simulation, which estimates shortage probability and projected inventory under model assumptions.
 
-### 2. Protect inventory before moving it
+### 📦 2. Protect inventory before moving it
 
 FEFO (first-expiry-first-out) projections track usable batches. Redistribution considers protected donor stock, batch expiry, recipient shortage, arrival timing, route capacity and cold-chain compatibility. Single-medicine MILP balances weighted shortage reduction against transport costs.
 
-### 3. Allocate across competing needs
+### ⚖️ 3. Allocate across competing needs
 
 The joint integer allocation layer selects partial quantities from independently generated feasible proposals. Its objective maximizes criticality-weighted allocated units subject to shared storage, route capacity and procurement budget. This is not an unrestricted global network optimum or a measure of patient outcomes.
 
-### 4. Stress-test decisions
+### 🌪️ 4. Stress-test decisions
 
 Adaptive crisis analysis recomputes transfer and procurement quantities under increased demand, a procurement budget and optional facility logistics isolation. A deterministic batch-level replay compares identical demand with and without proposed interventions. Direct route isolation is supported; multi-hop cascade propagation is not.
 
@@ -113,11 +123,20 @@ Opening inventory + external receipts
 = fulfilled demand + expired inventory + closing inventory + in-transit inventory
 ```
 
-## Scientific evidence
+<a name="scientific-evidence"></a>
+
+## 🔬 Scientific evidence
 
 The committed [benchmark report](docs/final-benchmark.json) contains the actual demo evaluation and crisis experiments. All results below are synthetic, not clinical outcomes.
 
-### Forecasting — demo dataset
+<div align="center">
+
+![Forecast](https://img.shields.io/badge/HELD_OUT_WAPE-20.9%25_relative_reduction-315b4c?style=for-the-badge)
+![Crisis](https://img.shields.io/badge/2x_STRESS-95.3%25_simulated_unmet_reduction-873c32?style=for-the-badge)
+
+</div>
+
+### 📈 Forecasting — demo dataset
 
 | Model | Validation WAPE | Held-out WAPE | Held-out MAE |
 |---|---:|---:|---:|
@@ -129,7 +148,7 @@ The committed [benchmark report](docs/final-benchmark.json) contains the actual 
 
 Croston SBA reduced held-out WAPE by approximately **20.9% relative to seasonal naive**, across 75,000 held-out observations. WAPE is forecast error, not an accuracy percentage. Absolute errors remain substantial, particularly for intermittent demand.
 
-### Adaptive crisis experiments
+### 🧪 Adaptive crisis experiments
 
 MED-001 · 14-day horizon · INR 10,000 procurement budget.
 
@@ -143,7 +162,7 @@ At 2× demand, the simulated intervention reduced unmet units by approximately *
 
 The benchmark also isolated FAC-HSP-01, blocking 30 directed routes connected to 14 facilities. Local stock remained usable. Budget and inventory-conservation checks were part of the benchmark workflow.
 
-## Demonstration guide
+## 🎬 Demonstration guide
 
 1. Open the [live workspace](https://mednexus-zww3.onrender.com/) and sign in or create an account. Email confirmation may be required; allow time for Render cold start.
 2. Open NEXUS and inspect a facility in the geographic or 3D view.
@@ -152,7 +171,9 @@ The benchmark also isolated FAC-HSP-01, blocking 30 directed routes connected to
 5. Ask CORTEX to simulate 2× demand stress and review intervention evidence.
 6. Inspect SENTINEL and AXIOM to explain the decision and its limitations.
 
-## Run locally
+<a name="run-locally"></a>
+
+## 🚀 Run locally
 
 Prerequisites: Python 3.12, Node.js, npm and Git. The computational workflow requires no paid AI API. The frontend uses the configured Supabase project for authentication; an internet connection and valid account are needed for sign-in.
 
@@ -178,7 +199,9 @@ Workspace: `http://127.0.0.1:5173` · API docs: `http://127.0.0.1:18000/docs`.
 
 For research-scale experiments, use `--preset research` and `--mode research` in the generation and training commands. Generated databases, trained models, virtual environments and dependencies are excluded from Git. The Docker build regenerates demo artifacts.
 
-## API reference
+<a name="api-reference"></a>
+
+## 🔌 API reference
 
 Base URL: `/api/v1` (local port 18000 or the live Render origin).
 
@@ -208,7 +231,7 @@ assert abs(result['intervention_ledger']['conservation_residual']) < 0.001
 print('Simulated unmet units avoided:', result['avoided'])
 ```
 
-## Validation and responsible use
+## 🛡️ Validation and responsible use
 
 ```powershell
 cd backend
@@ -227,7 +250,7 @@ Targeted tests cover shared allocation constraints, inventory conservation, exte
 - Render free-tier cold starts and computational latency can affect the demo.
 - All operational recommendations require qualified human review.
 
-## Technical documentation
+## 📚 Technical documentation
 
 [Architecture](docs/ARCHITECTURE.md) · [Data dictionary](docs/DATA_DICTIONARY.md) · [Data generation](docs/DATA_GENERATION_METHODOLOGY.md) · [Forecasting methodology](docs/FORECASTING_METHODOLOGY.md) · [Model card](docs/MODEL_CARD.md) · [Final benchmark](docs/final-benchmark.json)
 
