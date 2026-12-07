@@ -1,1 +1,26 @@
 .co-root{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(150px,.85fr);align-items:center;min-height:510px;width:100%;position:relative}.co-art{position:relative;height:510px;min-width:0}.co-pill{position:absolute;inset:65px -5% 0;width:110%;height:calc(100% - 65px);padding:0;border:0;background:transparent;cursor:pointer;z-index:2}.co-speech{position:absolute;top:5px;left:0;right:0;text-align:center;font:clamp(19px,2vw,30px)/1.35 'Segoe Script','Brush Script MT',cursive;color:#9c3425;z-index:3;pointer-events:none}.co-arc{position:absolute;inset:65px -8% 15px 8%;width:100%;height:calc(100% - 80px);pointer-events:none;opacity:.75}.co-features{display:grid;gap:26px;position:relative;z-index:4}.co-features button{display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;color:#251d19;padding:8px 0;cursor:pointer;transition:transform .25s}.co-features button:hover{transform:translateX(6px)}.co-icon{display:grid;place-items:center;flex:0 0 48px;height:48px;border-radius:12px;background:#eadbc9;color:#a93222;box-shadow:0 3px 5px #3b21141a}.co-features strong{display:block;font:600 clamp(18px,1.6vw,25px)/1.1 Georgia,serif}.co-features small{display:block;font:13px/1.4 Arial,sans-serif;margin-top:5px;color:#51453b;letter-spacing:0}.ed-object{min-width:0!important;overflow:visible!important}.ed-hero:has(.co-root){grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important}@media(max-width:1000px){.ed-hero:has(.co-root){grid-template-columns:1fr!important}.co-root{max-width:800px;margin:auto}}@media(max-width:550px){.co-root{grid-template-columns:1fr}.co-art{height:380px}.co-features{grid-template-columns:1fr 1fr;gap:8px}.co-arc{display:none}.co-features button{align-items:flex-start}.co-icon{flex-basis:34px;height:34px}.co-icon svg{width:20px}}
+/* Fix capsule callout descriptions */
+.ed-root .co-features button > span:last-child{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  position:relative!important;
+  min-width:0!important;
+  gap:5px!important;
+}
+
+.ed-root .co-features .co-description{
+  display:block!important;
+  position:static!important;
+  inset:auto!important;
+  transform:none!important;
+  width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  font:400 13px/1.45 Arial,sans-serif!important;
+  color:#51453b!important;
+  letter-spacing:0!important;
+  white-space:normal!important;
+  text-align:left!important;
+}
+
