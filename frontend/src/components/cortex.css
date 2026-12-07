@@ -149,3 +149,48 @@
   max-height:min(75vh,calc(100dvh - 150px));
 }
 
+
+/* Compact CORTEX launcher */
+.ed-root .cx-launch{
+  min-width:0!important;
+  width:164px!important;
+  height:54px!important;
+  padding:6px 12px!important;
+  gap:9px!important;
+  right:18px!important;
+  bottom:18px!important;
+}
+.cx-launch .cx-orb{
+  width:36px!important;
+  height:36px!important;
+}
+.cx-launch .cx-core{
+  width:17px!important;
+  height:17px!important;
+}
+.cx-launch .cx-orbit{
+  inset:2px!important;
+}
+.cx-launch .cx-brand-copy{
+  gap:2px!important;
+}
+.cx-launch .cx-brand-copy small{
+  display:none!important;
+}
+.cx-launch .cx-brand-copy strong{
+  font-size:17px!important;
+  letter-spacing:1px!important;
+}
+.cx-launch .cx-brand-copy>span{
+  font-size:6px!important;
+  letter-spacing:1px!important;
+}
+.cx-launch .cx-arrow{
+  font-size:15px!important;
+}
+.ed-root .cx-panel{
+  bottom:84px!important;
+  right:18px!important;
+  max-height:calc(100dvh - 105px)!important;
+}
+
