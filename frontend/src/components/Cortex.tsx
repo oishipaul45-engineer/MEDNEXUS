@@ -50,52 +50,311 @@ export default function Cortex({facility, medicine}: Props) {
   const [budget, setBudget] = useState(10000);
   const lock = useRef(false);
 
+  const memory = useRef({
+    intent: '',
+    horizon: 14,
+    surge: 2,
+    budget: 10000,
+    medicines: [] as string[],
+    context: '',
+  });
+
   async function ask(q: string) {
     if (lock.current || !q.trim()) return;
+
     lock.current = true;
     setQuestion(q);
     setBusy(true);
     setAnswer('');
+
     const context = `${facility} / ${medicine}`;
-    const base = '/api/v1';
+    const text = q.toLowerCase();
+
     async function read(path: string) {
-      const response = await fetch(base + path, {
+      const response = await fetch('/api/v1' + path, {
         signal: AbortSignal.timeout(90000)
       });
-      if (!response.ok) throw new Error(`API returned ${response.status}`);
+
+      if (!response.ok) {
+        throw new Error(`API returned ${response.status}`);
+      }
+
       return response.json();
     }
+
+    const money = (value: unknown) =>
+      typeof value === 'number'
+        ? value.toLocaleString('en-IN', {
+            style: 'currency',
+            currency: 'INR'
+          })
+        : 'Unavailable';
+
     try {
-      let result = '';
-      const text = q.toLowerCase();
-      if (/surge|crisis|double|stress|intervention/.test(text)) {
-        const d = await read(`/intelligence/parallel/${medicine}?horizon_days=14&surge=2`);
-        result = `PARALLEL REALITY\nDemand stress: 2x\nBaseline fulfilled: ${formatEvidence(d.baseline_ledger?.fulfilled)} units\nIntervention fulfilled: ${formatEvidence(d.intervention_ledger?.fulfilled)} units\nAvoided shortage: ${formatEvidence(d.avoided)}\nThis scenario assumes proposed replenishment arrives successfully.`;
-      } else if (/budget|allocate|allocation/.test(text)) {
-        const d = await read(`/intelligence/joint?medicines=${medicine}&horizon_days=14&budget=${budget}`);
-        result = 'BUDGET ALLOCATION\n' + formatEvidence(d);
-      } else if (/expiry|redistribut|procure|transfer|replenish/.test(text)) {
-        const d = await read(`/intelligence/medicine/${medicine}?horizon_days=14`);
-        result = `SUPPLY INTELLIGENCE\nMedicine: ${d.medicine_name}\nProposed transfers: ${d.summary?.proposed_transfer_units} units\nExpected expiry: ${d.summary?.expected_expiry_units} units\nRecommended procurement: ${d.summary?.recommended_procurement_units} units\nSolver: ${d.solver_status}\n${(d.limitations ?? []).join('\n')}`;
-      } else if (/network|urgent|hospital|priority/.test(text)) {
-        const d = await read('/risk/network?horizon_days=14&limit=5');
-        result = 'NETWORK PRIORITIES\n' + formatEvidence(d.items ?? d);
-      } else if (/risk|shortage|forecast|why|stockout/.test(text)) {
-        const d = await read(`/forecasts/medicine/${facility}/${medicine}?horizon_days=14`);
-        const e = await read(`/forecasts/explain/${facility}/${medicine}?horizon_days=14`);
-        result = 'FORECAST EVIDENCE\n' + formatEvidence(d) + '\nEXPLANATION\n' + formatEvidence(e);
-      } else {
-        result = 'I can investigate stockout risk, network priorities, expiry, redistribution, procurement, budget allocation and demand stress. Please choose one of these topics.';
+      const previous = memory.current;
+      const sameContext = previous.context === context;
+      const followup = /what if|instead|reduce|increase|same|again|compare|now|change/.test(text);
+
+      const dayMatch = text.match(/(\d+)\s*days?/);
+      const horizon = dayMatch
+        ? Math.max(7, Math.min(30, Number(dayMatch[1])))
+        : followup && sameContext ? previous.horizon : 14;
+
+      const surgeMatch = text.match(/(\d+(?:\.\d+)?)\s*(?:x|times)/);
+      const surge = surgeMatch
+        ? Math.max(1, Math.min(3, Number(surgeMatch[1])))
+        : /triple/.test(text) ? 3
+        : /double/.test(text) ? 2
+        : followup && sameContext ? previous.surge : 2;
+
+      const budgetMatch = text.match(
+        /(?:budget(?:\s+(?:of|to|is))?\s*[:=]?|inr|\u20b9|rs\.?)\s*([\d,]+(?:\.\d+)?)\s*(k|lakh|lac)?/
+      );
+
+      let selectedBudget = budget;
+
+      if (budgetMatch) {
+        selectedBudget = Number(budgetMatch[1].replace(/,/g, ''));
+
+        if (budgetMatch[2] === 'k') selectedBudget *= 1000;
+        if (/lakh|lac/.test(budgetMatch[2] || '')) {
+          selectedBudget *= 100000;
+        }
       }
-      setAnswer(`CONTEXT: ${context}\n\n${result}\n\nSimulated research evidence. Human approval required.`);
+
+      selectedBudget = Math.max(
+        0, Math.min(1000000, selectedBudget)
+      );
+
+      const explicitMedicines = [
+        ...new Set(q.toUpperCase().match(/MED-\d{3}/g) || [])
+      ];
+
+      const medicines = explicitMedicines.length
+        ? explicitMedicines.slice(0, 10)
+        : followup && sameContext && previous.medicines.length
+          ? previous.medicines
+          : [medicine];
+
+      let intent = '';
+
+      if (/benchmark|accuracy|evaluation|model performance|scientific/.test(text)) {
+        intent = 'evaluation';
+      } else if (/budget|allocate|allocation|inr|\u20b9/.test(text)) {
+        intent = 'budget';
+      } else if (/surge|crisis|double|triple|stress|intervention|\d+\s*x/.test(text)) {
+        intent = 'crisis';
+      } else if (/expiry|redistribut|procure|transfer|replenish/.test(text)) {
+        intent = 'supply';
+      } else if (/network|urgent|hospital|priority/.test(text)) {
+        intent = 'network';
+      } else if (/risk|shortage|forecast|why|stockout/.test(text)) {
+        intent = 'forecast';
+      } else if (followup && sameContext) {
+        intent = previous.intent;
+      }
+
+      let result = '';
+
+      if (intent === 'budget') {
+        const query = new URLSearchParams({
+          medicines: medicines.join(','),
+          horizon_days: String(horizon),
+          budget: String(selectedBudget)
+        });
+
+        const d = await read('/intelligence/joint?' + query);
+
+        const orderUnits = (d.procurement || []).reduce(
+          (sum: number, p: {recommended_order_units: number}) =>
+            sum + p.recommended_order_units, 0
+        );
+
+        const transferUnits = (d.transfers || []).reduce(
+          (sum: number, t: {quantity: number}) =>
+            sum + t.quantity, 0
+        );
+
+        result = [
+          'OPTIMIZED BUDGET INTELLIGENCE',
+          `Medicines: ${medicines.join(', ')}`,
+          `Horizon: ${horizon} days`,
+          `Budget: ${money(selectedBudget)}`,
+          `Procurement expenditure: ${money(d.procurement_cost_inr)}`,
+          `Remaining budget: ${money(selectedBudget - d.procurement_cost_inr)}`,
+          `Procurement units: ${orderUnits}`,
+          `Redistribution units: ${transferUnits}`,
+          `Deferred proposals: ${d.deferred?.length ?? 'Unavailable'}`,
+          `Solver: ${d.solver_status ?? 'Unavailable'}`,
+          '',
+          'RECOMMENDED ACTIONS',
+          formatEvidence((d.procurement || []).slice(0, 5)),
+          '',
+          formatEvidence(d.limitations)
+        ].join('\n');
+
+        if (
+          followup && sameContext &&
+          previous.intent === 'budget' &&
+          previous.budget !== selectedBudget &&
+          previous.horizon === horizon &&
+          previous.medicines.join(',') === medicines.join(',')
+        ) {
+          const oldQuery = new URLSearchParams(query);
+          oldQuery.set('budget', String(previous.budget));
+
+          const old = await read('/intelligence/joint?' + oldQuery);
+
+          const oldUnits = (old.procurement || []).reduce(
+            (sum: number, p: {recommended_order_units: number}) =>
+              sum + p.recommended_order_units, 0
+          );
+
+          result += [
+            '',
+            '',
+            'BUDGET COMPARISON',
+            `Previous budget: ${money(previous.budget)}`,
+            `New budget: ${money(selectedBudget)}`,
+            `Previous procurement units: ${oldUnits}`,
+            `New procurement units: ${orderUnits}`,
+            `Change in procurement units: ${orderUnits - oldUnits}`
+          ].join('\n');
+        }
+
+        if (/surge|double|triple|stress|crisis/.test(text)) {
+          result += '\n\nNote: This allocation uses the standard forecast. The budget solver does not yet jointly optimize stressed demand.';
+        }
+
+      } else if (intent === 'crisis') {
+        const mid = medicines[0];
+
+        const d = await read(
+          `/intelligence/parallel/${mid}?horizon_days=${horizon}&surge=${surge}`
+        );
+
+        result = [
+          'ADAPTIVE SCENARIO INVESTIGATION',
+          `Medicine: ${mid}`,
+          `Horizon: ${horizon} days`,
+          `Demand multiplier: ${surge}x`,
+          `Baseline fulfilled: ${formatEvidence(d.baseline_ledger?.fulfilled)}`,
+          `Intervention fulfilled: ${formatEvidence(d.intervention_ledger?.fulfilled)}`,
+          `Avoided shortage: ${formatEvidence(d.avoided)}`,
+          `Procurement cost: ${money(d.procurement_cost)}`,
+          `Transport cost: ${money(d.transport_cost)}`,
+          '',
+          'SCENARIO LIMITATIONS',
+          formatEvidence(d.limitations)
+        ].join('\n');
+
+      } else if (intent === 'evaluation') {
+        const d = await read('/models/evaluation');
+
+        result = [
+          'SCIENTIFIC MODEL EVALUATION',
+          formatEvidence(d),
+          '',
+          'Forecast error metrics are not clinical accuracy percentages.',
+          'Results are based on simulated research data.'
+        ].join('\n');
+
+      } else if (intent === 'supply') {
+        const reports: string[] = [];
+
+        for (const mid of medicines.slice(0, 3)) {
+          const d = await read(
+            `/intelligence/medicine/${mid}?horizon_days=${horizon}`
+          );
+
+          reports.push([
+            `SUPPLY INTELLIGENCE: ${d.medicine_name}`,
+            `Horizon: ${horizon} days`,
+            `Transfer units: ${formatEvidence(d.summary?.proposed_transfer_units)}`,
+            `Expected expiry: ${formatEvidence(d.summary?.expected_expiry_units)}`,
+            `Procurement units: ${formatEvidence(d.summary?.recommended_procurement_units)}`,
+            `Solver: ${d.solver_status}`,
+            formatEvidence(d.limitations)
+          ].join('\n'));
+        }
+
+        result = reports.join('\n\n----------------\n\n');
+
+        if (medicines.length > 3) {
+          result += '\nShowing the first three medicines.';
+        }
+
+      } else if (intent === 'network') {
+        const d = await read(
+          `/risk/network?horizon_days=${horizon}&limit=5`
+        );
+
+        result = 'NETWORK PRIORITIES\n' +
+          formatEvidence(d.items ?? d);
+
+      } else if (intent === 'forecast') {
+        const mid = medicines[0];
+
+        const [d, e] = await Promise.all([
+          read(`/forecasts/medicine/${facility}/${mid}?horizon_days=${horizon}`),
+          read(`/forecasts/explain/${facility}/${mid}?horizon_days=${horizon}`)
+        ]);
+
+        result = [
+          'PREDICTIVE INTELLIGENCE',
+          `Medicine: ${mid}`,
+          `Facility: ${facility}`,
+          `Horizon: ${horizon} days`,
+          formatEvidence(d),
+          '',
+          'EXPLANATION',
+          formatEvidence(e)
+        ].join('\n');
+
+      } else {
+        result = [
+          'CORTEX 2.0 / AVAILABLE INVESTIGATIONS',
+          '',
+          'Try:',
+          'Forecast stockout risk for 30 days',
+          'Budget 25000 for MED-001 and MED-002',
+          'What if we reduce the budget to 10000?',
+          'Simulate 1.5x demand stress for 14 days',
+          'Compare expiry for MED-001 and MED-003',
+          'Show scientific model evaluation',
+          '',
+          'CORTEX uses structured intent recognition and live computational evidence.'
+        ].join('\n');
+      }
+
+      if (intent) {
+        memory.current = {
+          intent,
+          horizon,
+          surge,
+          budget: selectedBudget,
+          medicines,
+          context
+        };
+      }
+
+      setBudget(selectedBudget);
+
+      setAnswer(
+        `CONTEXT: ${context}\n\n${result}\n\n` +
+        'Simulated research evidence. Human approval required.'
+      );
+
     } catch (e) {
-      setAnswer('Evidence unavailable: ' + String(e) + '. Please retry when the backend is ready.');
+      setAnswer(
+        'Evidence unavailable: ' + String(e) +
+        '. Please retry when the backend is ready.'
+      );
     } finally {
       lock.current = false;
       setBusy(false);
     }
   }
-
   return <>
     <button className="cx-launch" aria-expanded={open}
       aria-controls="cortex-panel" onClick={()=>setOpen(v=>!v)}>
@@ -118,11 +377,11 @@ export default function Cortex({facility, medicine}: Props) {
       aria-label="CORTEX intelligence assistant"
       onKeyDown={e=>{if(e.key==='Escape')setOpen(false)}}>
       <header><small>MEDNEXUS / INTELLIGENCE 09</small>
-      <h2>CORTEX.</h2>
-      <p>Context-aware decision intelligence</p></header>
+      <h2>CORTEX 2.0</h2>
+      <p>Conversational supply-chain intelligence</p></header>
       <p className="cx-context">{facility} / {medicine}</p>
       <div className="cx-options">
-        {['Explain stockout risk','Network priorities','Expiry and redistribution','Budget allocation','Double demand stress'].map(q=>
+        {['Explain stockout risk','Network priorities','Expiry and redistribution','Budget allocation','Double demand stress','Scientific model evaluation'].map(q=>
           <button key={q} disabled={busy} onClick={()=>ask(q)}>{q}</button>
         )}
       </div>
@@ -146,7 +405,7 @@ export default function Cortex({facility, medicine}: Props) {
   <button onClick={()=>downloadInvestigation(answer)}>
     Export investigation
   </button>
-  <button onClick={()=>setAnswer('')}>Clear report</button>
+  <button onClick={()=>{setAnswer('');memory.current.intent='';memory.current.context='';}}>Clear report</button>
 </div>}
 <small>Evidence-driven assistant / Simulated research / Human review required</small>
     </section>}

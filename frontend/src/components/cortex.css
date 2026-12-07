@@ -194,3 +194,26 @@
   max-height:calc(100dvh - 105px)!important;
 }
 
+
+/* Final accessibility safeguards */
+.cx-panel button:focus-visible,
+.cx-panel input:focus-visible,
+.cx-launch:focus-visible {
+    outline: 2px solid #b34a30;
+    outline-offset: 4px;
+}
+
+.cx-answer {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cx-orb,
+    .cx-orb *,
+    .cx-launch,
+    .cx-panel {
+        animation: none !important;
+        transition: none !important;
+    }
+}
