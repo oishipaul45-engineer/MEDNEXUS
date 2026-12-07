@@ -12,3 +12,116 @@
 :focus-visible{outline:3px solid #b64b24!important;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(max-width:600px){.cx-panel{right:16px;padding:16px}.cx-launch{right:16px;bottom:16px}}
+
+/* CORTEX - Scientific Intelligence Orb */
+
+.cx-launch{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  padding:12px 22px 12px 14px;
+  min-width:250px;
+  border:1px solid #b98165;
+  border-radius:60px;
+  background:linear-gradient(125deg,#241a16,#583128);
+  color:#fff1df;
+  box-shadow:0 12px 40px #38231c40,inset 0 1px 0 #ffffff18;
+  text-align:left;
+  transition:transform .35s,box-shadow .35s;
+}
+.cx-launch:hover{
+  transform:translateY(-5px);
+  box-shadow:0 15px 45px #783d3055,0 0 24px #ce926033;
+}
+.cx-orb{
+  width:62px;
+  height:62px;
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  border:1px dashed #d5a17b80;
+  border-radius:50%;
+}
+.cx-core{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff1d6,#e6a16b 35%,#753427 85%);
+  box-shadow:0 0 18px #e6a16b80;
+  animation:cx-breathe 3s ease-in-out infinite;
+}
+.cx-orbit{
+  position:absolute;
+  inset:5px;
+  border:1px solid #e9b98a;
+  border-radius:50%;
+  animation:cx-spin 7s linear infinite;
+}
+.cx-orbit-one{
+  transform:rotate(45deg) scaleY(.38);
+}
+.cx-orbit-two{
+  animation-delay:-2.3s;
+  border-color:#c78b63;
+}
+.cx-orbit-three{
+  animation-delay:-4.6s;
+  border-color:#ffe1b5;
+}
+.cx-orbit-one:after{
+  content:'';
+  position:absolute;
+  top:50%;
+  right:-3px;
+  width:5px;
+  height:5px;
+  background:#ffe1b5;
+  border-radius:50%;
+  box-shadow:0 0 10px #ffcf96;
+}
+.cx-brand-copy{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.cx-brand-copy small{
+  font-size:8px;
+  letter-spacing:2px;
+  color:#d7a785;
+}
+.cx-brand-copy strong{
+  font:400 27px/1.1 Georgia,serif;
+  letter-spacing:3px;
+}
+.cx-brand-copy>span{
+  font-size:8px;
+  letter-spacing:1.7px;
+  color:#d7a785;
+}
+.cx-arrow{
+  margin-left:auto;
+  font-size:23px;
+  color:#e7b58c;
+}
+.cx-panel{
+  bottom:125px;
+}
+@keyframes cx-spin{
+  from{transform:rotate(0deg) scaleY(.38)}
+  to{transform:rotate(360deg) scaleY(.38)}
+}
+@keyframes cx-breathe{
+  0%,100%{transform:scale(.92);box-shadow:0 0 12px #e6a16b55}
+  50%{transform:scale(1.08);box-shadow:0 0 24px #e6a16b99}
+}
+@media(max-width:600px){
+  .cx-launch{min-width:220px;padding:10px 15px;gap:12px}
+  .cx-orb{width:48px;height:48px}
+  .cx-brand-copy strong{font-size:22px}
+  .cx-panel{bottom:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cx-orbit,.cx-core{animation:none!important}
+}
+

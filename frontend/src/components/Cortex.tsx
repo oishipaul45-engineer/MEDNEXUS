@@ -1,4 +1,4 @@
-﻿import { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import './cortex.css';
 
 type Props = { facility: string; medicine: string };
@@ -60,7 +60,20 @@ export default function Cortex({facility, medicine}: Props) {
   return <>
     <button className="cx-launch" aria-expanded={open}
       aria-controls="cortex-panel" onClick={()=>setOpen(v=>!v)}>
-      {open ? 'CLOSE CORTEX' : 'CORTEX / ASK'}
+      <span className="cx-orb" aria-hidden="true">
+  <i className="cx-orbit cx-orbit-one"/>
+  <i className="cx-orbit cx-orbit-two"/>
+  <i className="cx-orbit cx-orbit-three"/>
+  <i className="cx-core"/>
+</span>
+<span className="cx-brand-copy">
+  <small>INTELLIGENCE / 09</small>
+  <strong>CORTEX</strong>
+  <span>{open ? 'CLOSE INTERFACE' : 'ASK THE SYSTEM'}</span>
+</span>
+<span className="cx-arrow" aria-hidden="true">
+  {open ? '\u00d7' : '\u2197'}
+</span>
     </button>
     {open && <section id="cortex-panel" className="cx-panel"
       aria-label="CORTEX intelligence assistant"
