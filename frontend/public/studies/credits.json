@@ -1,0 +1,44 @@
+{
+    "twin":  {
+                 "license":  "CC BY-SA 3.0",
+                 "title":  "File:Museum Of Modern Art At Royal Hospital Kilmainham - Dublin (Ireland) - panoramio (18).jpg",
+                 "url":  "https://commons.wikimedia.org/wiki/File:Museum_Of_Modern_Art_At_Royal_Hospital_Kilmainham_-_Dublin_(Ireland)_-_panoramio_(18).jpg",
+                 "artist":  "William Murphy",
+                 "src":  "/studies/twin.jpg"
+             },
+    "impact":  {
+                   "license":  "CC BY-SA 4.0",
+                   "title":  "File:Laboratory Optical Microscope.jpg",
+                   "url":  "https://commons.wikimedia.org/wiki/File:Laboratory_Optical_Microscope.jpg",
+                   "artist":  "Aliva Sahoo",
+                   "src":  "/studies/impact.jpg"
+               },
+    "future":  {
+                   "license":  "CC BY 4.0",
+                   "title":  "File:Degan 10mg vials yellow background.jpg",
+                   "url":  "https://commons.wikimedia.org/wiki/File:Degan_10mg_vials_yellow_background.jpg",
+                   "artist":  "Wesalius",
+                   "src":  "/studies/future.jpg"
+               },
+    "redistribution":  {
+                           "license":  "CC BY-SA 3.0",
+                           "title":  "File:Latvia, Maxima Latvija warehouse (Krustkalni) WMID4763010.jpg",
+                           "url":  "https://commons.wikimedia.org/wiki/File:Latvia,_Maxima_Latvija_warehouse_(Krustkalni)_WMID4763010.jpg",
+                           "artist":  "AinarsM",
+                           "src":  "/studies/redistribution.jpg"
+                       },
+    "decision":  {
+                     "license":  "CC BY 4.0",
+                     "title":  "File:NABL Accredited Clinical Pathology Laboratory in Kharghar Navi Mumbai Diagnostic Services.jpg",
+                     "url":  "https://commons.wikimedia.org/wiki/File:NABL_Accredited_Clinical_Pathology_Laboratory_in_Kharghar_Navi_Mumbai_Diagnostic_Services.jpg",
+                     "artist":  "Goleisureintl",
+                     "src":  "/studies/decision.jpg"
+                 },
+    "crisis":  {
+                   "license":  "CC BY 4.0",
+                   "title":  "File:LMH emergency entrance (2025)1.jpg",
+                   "url":  "https://commons.wikimedia.org/wiki/File:LMH_emergency_entrance_(2025)1.jpg",
+                   "artist":  "Wikipedialuva",
+                   "src":  "/studies/crisis.jpg"
+               }
+}

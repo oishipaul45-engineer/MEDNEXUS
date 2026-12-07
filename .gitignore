@@ -1,0 +1,106 @@
+# ==============================================================================
+# MEDNEXUS — Comprehensive Hackathon .gitignore
+# Target: Keep repository strictly < 5 MB (hard limit 10 MB including Git history)
+# ==============================================================================
+
+# --- Node / Frontend ---
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+dist/
+dist-ssr/
+build/
+.vite/
+*.local
+*.tsbuildinfo
+
+# --- Python / Backend ---
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Databases & Generated Storage ---
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+*.db-wal
+*.db-shm
+data/generated/
+data/raw/
+data/processed/
+
+# --- Large Datasets & ML Model Binaries ---
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.arrow
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.npz
+models/binaries/
+artifacts/
+
+# --- Secrets & Environment Files ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+secrets/
+
+# --- Logs & Temporary Files ---
+logs/
+*.log
+tmp/
+temp/
+
+# --- IDE & OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Local generated artifacts
+.venv-backup/
+*.sqlite3
+*.db
+*.joblib
+*.pkl
+generated_data/
+trained_models/
