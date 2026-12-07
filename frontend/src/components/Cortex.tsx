@@ -230,7 +230,7 @@ export default function Cortex({facility, medicine}: Props) {
         const mid = medicines[0];
 
         const d = await read(
-          `/intelligence/parallel/${mid}?horizon_days=${horizon}&surge=${surge}`
+          `/intelligence/adaptive/${mid}?horizon_days=${horizon}&surge=${surge}&budget=${selectedBudget}`
         );
 
         result = [
@@ -238,6 +238,7 @@ export default function Cortex({facility, medicine}: Props) {
           `Medicine: ${mid}`,
           `Horizon: ${horizon} days`,
           `Demand multiplier: ${surge}x`,
+          `Scenario budget: ${money(selectedBudget)}`,
           `Baseline fulfilled: ${formatEvidence(d.baseline_ledger?.fulfilled)}`,
           `Intervention fulfilled: ${formatEvidence(d.intervention_ledger?.fulfilled)}`,
           `Avoided shortage: ${formatEvidence(d.avoided)}`,

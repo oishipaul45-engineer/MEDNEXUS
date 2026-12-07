@@ -1,0 +1,145 @@
+{
+  "is_simulated": true,
+  "selected_model": "croston_sba",
+  "validation_metrics": {
+    "seasonal_naive": {
+      "n_observations": 60000,
+      "mae": 2.1915,
+      "rmse": 4.5848,
+      "wape": 0.86,
+      "mase": 0.9938,
+      "bias": -0.1129,
+      "normalized_bias": -0.0443
+    },
+    "croston_sba": {
+      "n_observations": 60000,
+      "mae": 1.7569,
+      "rmse": 3.5827,
+      "wape": 0.6895,
+      "mase": 0.7968,
+      "bias": -0.2189,
+      "normalized_bias": -0.0859
+    },
+    "random_forest": {
+      "n_observations": 60000,
+      "mae": 1.7699,
+      "rmse": 3.5957,
+      "wape": 0.6946,
+      "mase": 0.8027,
+      "bias": -0.1113,
+      "normalized_bias": -0.0437
+    },
+    "hist_gradient_boosting": {
+      "n_observations": 60000,
+      "mae": 1.7788,
+      "rmse": 3.5828,
+      "wape": 0.6981,
+      "mase": 0.8067,
+      "bias": -0.1299,
+      "normalized_bias": -0.051
+    },
+    "quantile_median_q50": {
+      "n_observations": 60000,
+      "mae": 2.2563,
+      "rmse": 5.3154,
+      "wape": 0.8855,
+      "mase": 1.0232,
+      "bias": -2.191,
+      "normalized_bias": -0.8598
+    }
+  },
+  "held_out_test_metrics": {
+    "seasonal_naive": {
+      "n_observations": 75000,
+      "mae": 2.1515,
+      "rmse": 4.4522,
+      "wape": 0.8707,
+      "mase": 0.9757,
+      "bias": -0.0685,
+      "normalized_bias": -0.0277
+    },
+    "croston_sba": {
+      "n_observations": 75000,
+      "mae": 1.7011,
+      "rmse": 3.306,
+      "wape": 0.6885,
+      "mase": 0.7715,
+      "bias": -0.1181,
+      "normalized_bias": -0.0478
+    },
+    "random_forest": {
+      "n_observations": 75000,
+      "mae": 1.7074,
+      "rmse": 3.2901,
+      "wape": 0.691,
+      "mase": 0.7743,
+      "bias": 0.0335,
+      "normalized_bias": 0.0135
+    },
+    "hist_gradient_boosting": {
+      "n_observations": 75000,
+      "mae": 1.7107,
+      "rmse": 3.2635,
+      "wape": 0.6923,
+      "mase": 0.7758,
+      "bias": -0.0031,
+      "normalized_bias": -0.0013
+    },
+    "quantile_median_q50": {
+      "n_observations": 75000,
+      "mae": 2.1704,
+      "rmse": 4.959,
+      "wape": 0.8784,
+      "mase": 0.9843,
+      "bias": -2.0986,
+      "normalized_bias": -0.8493
+    }
+  },
+  "crisis_benchmarks": [
+    {
+      "surge": 1,
+      "baseline_unmet": 503.5746663839557,
+      "intervention_unmet": 7.803611607725761,
+      "avoided": 495.7710547762299,
+      "procurement_cost": 1584.0,
+      "elapsed_seconds": 2.486611599990283
+    },
+    {
+      "surge": 2,
+      "baseline_unmet": 1734.2502263154252,
+      "intervention_unmet": 82.16915845714722,
+      "avoided": 1652.081067858278,
+      "procurement_cost": 5331.2,
+      "elapsed_seconds": 0.5286455000023125
+    },
+    {
+      "surge": 3,
+      "baseline_unmet": 3000.580382453455,
+      "intervention_unmet": 197.29144086496427,
+      "avoided": 2803.2889415884906,
+      "procurement_cost": 9004.8,
+      "elapsed_seconds": 0.5836611999984598
+    }
+  ],
+  "network_disruption": {
+    "facility": "FAC-HSP-01",
+    "blocked_routes": 30,
+    "connected_facilities": [
+      "FAC-CHC-01",
+      "FAC-CHC-03",
+      "FAC-CHC-05",
+      "FAC-CHC-06",
+      "FAC-CHC-07",
+      "FAC-HSP-02",
+      "FAC-HSP-03",
+      "FAC-HSP-04",
+      "FAC-HSP-05",
+      "FAC-HSP-06",
+      "FAC-HSP-07",
+      "FAC-HSP-08",
+      "FAC-WH-01",
+      "FAC-WH-02",
+      "FAC-WH-03"
+    ]
+  }
+}
