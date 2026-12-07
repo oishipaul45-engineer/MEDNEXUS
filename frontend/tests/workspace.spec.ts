@@ -1,15 +1,5 @@
-import { existsSync } from "node:fs";
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./auth.fixture";
 import AxeBuilder from "@axe-core/playwright";
-
-test.skip(
-  !existsSync("playwright-session.json"),
-  "Requires local authenticated session",
-);
-
-test.use({
-  storageState: "playwright-session.json",
-});
 
 const sectors = [
   "NEXUS",

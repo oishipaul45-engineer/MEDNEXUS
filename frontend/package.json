@@ -9,7 +9,9 @@
     "preview": "vite preview --host 127.0.0.1 --port 5173",
     "test:e2e": "playwright test",
     "format:check": "prettier --check src",
-    "lint": "eslint src"
+    "lint": "eslint src --max-warnings 0",
+    "test": "playwright test",
+    "typecheck": "tsc -b"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

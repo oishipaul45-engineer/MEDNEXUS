@@ -32,6 +32,10 @@ COPY --from=frontend-build /build/dist /app/web
 
 COPY deploy.py /app/deploy.py
 
+RUN groupadd --system mednexus && useradd --system --gid mednexus --home-dir /app mednexus && chown -R mednexus:mednexus /app
+
+USER mednexus
+
 EXPOSE 8080
 
 CMD ["sh", "-c", "uvicorn deploy:app --host 0.0.0.0 --port ${PORT:-8080} --workers 1"]
