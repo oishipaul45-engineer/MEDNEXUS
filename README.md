@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="docs/media/mednexus-logo.webp" alt="MEDNEXUS" width="760" />
+<img src="docs/media/readme-banner.webp" alt="MEDNEXUS" width="760" />
 
 # Medicine intelligence, before the shortage.
 
 **Predictive healthcare logistics · Explainable AI · Digital twin · Supply optimization**
 
-[![Python](https://img.shields.io/badge/Python-3.12-873c32?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-315b4c?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/React-TypeScript-29221e?style=for-the-badge&logo=react)](https://react.dev/) [![Three.js](https://img.shields.io/badge/Three.js-Digital_Twin-873c32?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
+[![Python](https://img.shields.io/badge/Python-3.12-B94736?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-Backend-00897B?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![React](https://img.shields.io/badge/React-TypeScript-1769AA?style=for-the-badge&logo=react)](https://react.dev/) [![Three.js](https://img.shields.io/badge/Three.js-Digital_Twin-B94736?style=for-the-badge&logo=threedotjs)](https://threejs.org/)
 
 [Explore the system](#the-eight-intelligence-sectors) · [Scientific evidence](#scientific-evidence) · [Run locally](#run-locally) · [API](#api-reference)
 
-<img src="docs/media/healthcare-story.webp" width="100%" alt="Care, distribution and medicine in Indian healthcare settings" />
+<img src="docs/media/readme-healthcare.webp" width="100%" alt="Care, distribution and medicine in Indian healthcare settings" />
 
 *Illustrative healthcare imagery from the MEDNEXUS design; not photographs of actual partner facilities.*
 
@@ -28,6 +28,8 @@ MEDNEXUS explores a different approach: forecast demand, quantify shortage risk,
 
 ## 📊 The system in numbers
 
+![Facilities](https://img.shields.io/badge/Facilities-25-00897B?style=for-the-badge) ![Medicines](https://img.shields.io/badge/Medicines-100-D1495B?style=for-the-badge) ![Research records](https://img.shields.io/badge/Research_records-912500-4169C1?style=for-the-badge)
+
 | 25 | 100 | 258 | 912,500 |
 |:---:|:---:|:---:|:---:|
 | Simulated facilities | Medicines | Directed routes | Research daily records |
@@ -36,14 +38,17 @@ MEDNEXUS explores a different approach: forecast demand, quantify shortage risk,
 
 ## 🧭 The eight intelligence sectors
 
-<table>
-<tr><td width="50%"><img src="frontend/public/studies/twin.jpg" alt="Network concept"/><h3>01 / NEXUS</h3><b>Digital twin</b><p>Explore facility relationships, medicine risk and the simulated supply network.</p></td><td width="50%"><img src="frontend/public/studies/future.jpg" alt="Forecast concept"/><h3>02 / ORACLE</h3><b>Predictive intelligence</b><p>Inspect demand forecasts, uncertainty, stockout probabilities and explanatory evidence.</p></td></tr>
-<tr><td><h3>03 / CHRONOS</h3><b>Expiry intelligence</b><p>Identify expiring batches and potential inventory value exposure.</p></td><td><img src="frontend/public/studies/redistribution.jpg" alt="Redistribution concept"/><h3>04 / FLUX</h3><b>Redistribution and joint allocation</b><p>Explore feasible transfers and shared capacity and budget constraints across medicines.</p></td></tr>
-<tr><td><h3>05 / ORIGIN</h3><b>Procurement intelligence</b><p>Review proposed order quantities, supplier reliability and lead times.</p></td><td><img src="frontend/public/studies/crisis.jpg" alt="Crisis concept"/><h3>06 / PARADOX</h3><b>Parallel Reality</b><p>Compare baseline and intervention futures under identical stressed demand.</p></td></tr>
-<tr><td><img src="frontend/public/studies/decision.jpg" alt="Decision concept"/><h3>07 / SENTINEL</h3><b>Decision Passport</b><p>Review prioritized risks and supporting evidence before acting.</p></td><td><img src="frontend/public/studies/impact.jpg" alt="Evaluation concept"/><h3>08 / AXIOM</h3><b>Scientific evidence</b><p>Inspect model evaluation and the limitations of the experimental system.</p></td></tr>
-</table>
+| Intelligence sector | Capability | What it does |
+|---|---|---|
+| ![NEXUS](https://img.shields.io/badge/01-NEXUS-007F86?style=for-the-badge) | **Digital twin** | Explore facility relationships and medicine risk across the simulated network. |
+| ![ORACLE](https://img.shields.io/badge/02-ORACLE-D1495B?style=for-the-badge) | **Predictive intelligence** | Forecast demand and inspect stockout probability and uncertainty. |
+| ![CHRONOS](https://img.shields.io/badge/03-CHRONOS-B7791F?style=for-the-badge) | **Expiry intelligence** | Identify expiring batches and potential inventory value exposure. |
+| ![FLUX](https://img.shields.io/badge/04-FLUX-00875A?style=for-the-badge) | **Redistribution** | Review feasible transfers and shared multi-medicine allocation. |
+| ![ORIGIN](https://img.shields.io/badge/05-ORIGIN-4169C1?style=for-the-badge) | **Procurement** | Inspect proposed orders, supplier reliability and lead times. |
+| ![PARADOX](https://img.shields.io/badge/06-PARADOX-C24172?style=for-the-badge) | **Parallel Reality** | Compare baseline and intervention futures under identical demand. |
+| ![SENTINEL](https://img.shields.io/badge/07-SENTINEL-5865A8?style=for-the-badge) | **Decision Passport** | Investigate prioritized risks and supporting evidence. |
+| ![AXIOM](https://img.shields.io/badge/08-AXIOM-7952B3?style=for-the-badge) | **Scientific evidence** | Inspect model evaluation and experimental limitations. |
 
-*Images above are existing sector artwork, not screenshots or measured results.*
 
 ## 🧬 Architecture
 
