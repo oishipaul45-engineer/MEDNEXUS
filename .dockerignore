@@ -1,0 +1,15 @@
+.git
+**/node_modules
+**/.venv
+**/.venv-backup
+**/__pycache__
+**/.pytest_cache
+**/dist
+**/*.sqlite3
+**/*.db
+**/*.joblib
+**/*.pkl
+**/generated_data
+**/trained_models
+**/.env
+**/.env.*
