@@ -25,5 +25,6 @@ def validate(path):
     return {'valid':bool(count) and not errors,'rows':count,'errors':errors}
 
 if __name__ == '__main__':
-    import sys,json
+    import json
+    import sys
     result=validate(sys.argv[1]); print(json.dumps(result,indent=2)); sys.exit(0 if result['valid'] else 1)

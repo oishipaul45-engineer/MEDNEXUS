@@ -1,20 +1,19 @@
 """MEDNEXUS constrained supply intelligence."""
 
-from datetime import date
 import math
+from datetime import date
 
 import numpy as np
-from scipy.optimize import milp, Bounds, LinearConstraint
-
-from app.db.connection import db_session
-from app.modules.predictive_stockout.service import (
-    get_cached_panel,
-    get_active_bundle,
-)
-from app.modules.predictive_stockout.models import predict_pair_horizon
-
+from scipy.optimize import Bounds, LinearConstraint, milp
 
 from app.core.computation_cache import ttl_cache
+from app.db.connection import db_session
+from app.modules.predictive_stockout.models import predict_pair_horizon
+from app.modules.predictive_stockout.service import (
+    get_active_bundle,
+    get_cached_panel,
+)
+
 
 @ttl_cache(seconds=60, maxsize=32)
 def analyze_medicine(medicine_id: str, horizon: int = 14):

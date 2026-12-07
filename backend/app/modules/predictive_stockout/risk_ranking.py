@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from datetime import date
-import math
 from pathlib import Path
 from typing import Any
 
@@ -37,7 +37,7 @@ class RiskWeights:
     time_to_shortage: float = 0.14
     replenishment_delay: float = 0.10
 
-    def normalized(self) -> "RiskWeights":
+    def normalized(self) -> RiskWeights:
         vals = (
             max(0.0, float(self.stockout_probability)),
             max(0.0, float(self.criticality)),

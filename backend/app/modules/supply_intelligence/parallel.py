@@ -1,10 +1,11 @@
-﻿from datetime import date
-from collections import defaultdict
 import math
+from collections import defaultdict
+from datetime import date
+
 from app.db.connection import db_session
-from app.modules.supply_intelligence.engine import analyze_medicine
-from app.modules.predictive_stockout.service import get_cached_panel, get_active_bundle
 from app.modules.predictive_stockout.models import predict_pair_horizon
+from app.modules.predictive_stockout.service import get_active_bundle, get_cached_panel
+from app.modules.supply_intelligence.engine import analyze_medicine
 
 
 def replay(initial, demand, transfers, purchases, horizon):

@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import date, timedelta
 import hashlib
 import math
+from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -13,7 +13,10 @@ import numpy as np
 
 from app.db.connection import db_session
 from app.modules.predictive_stockout.features import HistoricalSeriesPanel
-from app.modules.predictive_stockout.models import TrainedModelBundle, predict_pair_horizon
+from app.modules.predictive_stockout.models import (
+    TrainedModelBundle,
+    predict_pair_horizon,
+)
 
 CRITICALITY_Z_SCORE: dict[str, float] = {
     "vital": 2.326,      # ~99% service level
@@ -51,7 +54,7 @@ class StockoutSimulationResult:
 
 
 def _pair_seed(base_seed: int, facility_id: str, medicine_id: str, horizon_days: int) -> int:
-    digest = hashlib.sha256(f"{base_seed}:{facility_id}:{medicine_id}:{horizon_days}".encode("utf-8")).digest()
+    digest = hashlib.sha256(f"{base_seed}:{facility_id}:{medicine_id}:{horizon_days}".encode()).digest()
     return int.from_bytes(digest[:8], "little")
 
 

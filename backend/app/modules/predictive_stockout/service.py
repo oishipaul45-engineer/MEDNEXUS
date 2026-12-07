@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
-from pathlib import Path
 import threading
-from typing import Any
 import uuid
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
 
 from app.core.config import get_settings
-from app.modules.predictive_stockout.features import HistoricalSeriesPanel, load_historical_panel
+from app.modules.predictive_stockout.features import (
+    HistoricalSeriesPanel,
+    load_historical_panel,
+)
 from app.modules.predictive_stockout.models import (
     TrainedModelBundle,
     TrainingMode,
@@ -141,7 +143,7 @@ def _run_training_job(
     with _LOCK:
         job = _TRAINING_JOBS[job_id]
         job.status = "running"
-        job.started_at_utc = datetime.now(timezone.utc).isoformat()
+        job.started_at_utc = datetime.now(UTC).isoformat()
 
     try:
         bundle, saved_path = train_and_evaluate_models(
@@ -154,7 +156,7 @@ def _run_training_job(
         invalidate_runtime_caches()
         with _LOCK:
             job.status = "completed"
-            job.finished_at_utc = datetime.now(timezone.utc).isoformat()
+            job.finished_at_utc = datetime.now(UTC).isoformat()
             job.selected_model_name = bundle.selected_model_name
             job.training_duration_seconds = bundle.training_duration_seconds
             job.evaluation_duration_seconds = bundle.evaluation_duration_seconds
@@ -164,7 +166,7 @@ def _run_training_job(
     except Exception as exc:  # pragma: no cover - defensive background error capture
         with _LOCK:
             job.status = "failed"
-            job.finished_at_utc = datetime.now(timezone.utc).isoformat()
+            job.finished_at_utc = datetime.now(UTC).isoformat()
             job.error = str(exc)
             if _ACTIVE_JOB_ID == job_id:
                 _ACTIVE_JOB_ID = None
@@ -197,7 +199,7 @@ def submit_training_job(
             mode=mode,
             seed=active_seed,
             status="queued",
-            submitted_at_utc=datetime.now(timezone.utc).isoformat(),
+            submitted_at_utc=datetime.now(UTC).isoformat(),
         )
         _TRAINING_JOBS[job_id] = job
         _ACTIVE_JOB_ID = job_id

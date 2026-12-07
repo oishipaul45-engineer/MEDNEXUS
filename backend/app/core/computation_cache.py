@@ -1,10 +1,10 @@
-﻿"""Bounded, thread-safe, short-lived computation cache."""
+"""Bounded, thread-safe, short-lived computation cache."""
 
 from collections import OrderedDict
+from copy import deepcopy
 from functools import wraps
 from threading import RLock
 from time import monotonic
-from copy import deepcopy
 
 
 def ttl_cache(seconds=60, maxsize=64):

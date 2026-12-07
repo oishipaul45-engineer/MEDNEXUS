@@ -1,6 +1,6 @@
 import platform
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi import APIRouter
 
@@ -25,7 +25,7 @@ def get_health() -> HealthResponse:
         version=settings.app_version,
         phase=settings.phase,
         environment=settings.environment,
-        timestamp_utc=datetime.now(timezone.utc).isoformat(),
+        timestamp_utc=datetime.now(UTC).isoformat(),
         uptime_seconds=uptime,
         python_version=platform.python_version(),
         cors_origins=settings.cors_origin_list,

@@ -589,9 +589,12 @@ _RAW_MEDICINES: tuple[tuple[str, str, str, str, str, str, str, int, float, int, 
     ("Diazepam", "Neurology & Mental Health", "Injection", "5 mg/mL (2 mL)", "Ampoule", "vital", "controlled_ambient_15_25c", 730, 13.00, 5, "SUP-10"),
 )
 
-assert len(FACILITIES_CATALOG) == 25, f"Expected 25 facilities, got {len(FACILITIES_CATALOG)}"
-assert len(SUPPLIERS_CATALOG) == 10, f"Expected 10 suppliers, got {len(SUPPLIERS_CATALOG)}"
-assert len(_RAW_MEDICINES) == 100, f"Expected 100 medicines, got {len(_RAW_MEDICINES)}"
+if not (len(FACILITIES_CATALOG) == 25):
+    raise RuntimeError(f'Expected 25 facilities, got {len(FACILITIES_CATALOG)}')
+if not (len(SUPPLIERS_CATALOG) == 10):
+    raise RuntimeError(f'Expected 10 suppliers, got {len(SUPPLIERS_CATALOG)}')
+if not (len(_RAW_MEDICINES) == 100):
+    raise RuntimeError(f'Expected 100 medicines, got {len(_RAW_MEDICINES)}')
 
 MEDICINES_CATALOG: tuple[dict[str, Any], ...] = tuple(
     {

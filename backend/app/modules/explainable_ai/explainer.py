@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 import math
+from datetime import timedelta
 from typing import Any
 
 import numpy as np
@@ -64,7 +64,7 @@ def build_prediction_explanation(
             f"target {stockout.horizon_days}-day window includes {weekend_days} Sunday(s) with lower routine clinic throughput."
         ),
         (
-            f"Global model top predictive signals are "
+            "Global model top predictive signals are "
             + ", ".join(f"{item['feature']} ({item['importance_weight']:.3f})" for item in top_features[:4])
             + "."
         ),

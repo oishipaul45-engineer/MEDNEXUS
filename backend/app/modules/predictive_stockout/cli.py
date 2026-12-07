@@ -6,7 +6,10 @@ import argparse
 import json
 from pathlib import Path
 
-from app.modules.predictive_stockout.models import TrainingMode, train_and_evaluate_models
+from app.modules.predictive_stockout.models import (
+    TrainingMode,
+    train_and_evaluate_models,
+)
 
 
 def main() -> None:

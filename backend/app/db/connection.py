@@ -1,9 +1,9 @@
 """Native sqlite3 connection management and schema lifecycle utilities."""
 
+import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-import sqlite3
 
 from app.core.config import get_settings
 from app.db.schema import ALL_TABLES_DROP_ORDER, INDEX_STATEMENTS, SCHEMA_STATEMENTS

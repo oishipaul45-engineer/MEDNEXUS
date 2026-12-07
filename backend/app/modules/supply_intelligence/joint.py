@@ -1,6 +1,6 @@
 """Conservative shared-capacity allocation of independent medicine proposals."""
-from collections import defaultdict
 import math
+
 from app.db.connection import db_session
 from app.modules.supply_intelligence.engine import analyze_medicine
 
@@ -57,7 +57,7 @@ def allocate_sequential(ids, horizon, budget):
 def allocate(ids, horizon, budget):
     """Simultaneously allocate independent feasible supply proposals."""
     import numpy as np
-    from scipy.optimize import milp, Bounds, LinearConstraint
+    from scipy.optimize import Bounds, LinearConstraint, milp
     from scipy.sparse import lil_matrix
 
     ids = list(dict.fromkeys(ids))

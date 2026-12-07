@@ -116,7 +116,8 @@ def trigger_model_training(payload: ModelTrainRequest) -> TrainingJobResponse:
         background=payload.background,
     )
     resp = _job_to_schema(job)
-    assert resp is not None
+    if not (resp is not None):
+        raise RuntimeError('Invariant violated: resp is not None')
     return resp
 
 
@@ -126,7 +127,8 @@ def get_training_job_status(job_id: str) -> TrainingJobResponse:
     if job is None:
         raise HTTPException(status_code=404, detail=f"Training job '{job_id}' not found.")
     resp = _job_to_schema(job)
-    assert resp is not None
+    if not (resp is not None):
+        raise RuntimeError('Invariant violated: resp is not None')
     return resp
 
 

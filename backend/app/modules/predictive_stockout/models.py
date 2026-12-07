@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import datetime, timezone
-from pathlib import Path
 import time
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Literal
 
 import joblib
@@ -416,7 +416,7 @@ def train_and_evaluate_models(
         mode=mode,
         dataset_preset=panel.preset,
         seed=active_seed,
-        trained_at_utc=datetime.now(timezone.utc).isoformat(),
+        trained_at_utc=datetime.now(UTC).isoformat(),
         training_duration_seconds=train_duration,
         evaluation_duration_seconds=eval_duration,
         feature_names=FEATURE_NAMES,

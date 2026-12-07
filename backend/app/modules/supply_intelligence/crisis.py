@@ -1,16 +1,13 @@
-﻿"""Scenario-aware procurement and network disruption analysis."""
+"""Scenario-aware procurement and network disruption analysis."""
 
 import math
 from datetime import date
-from collections import defaultdict
 
 from app.db.connection import db_session
+from app.modules.predictive_stockout.models import predict_pair_horizon
+from app.modules.predictive_stockout.service import get_active_bundle, get_cached_panel
 from app.modules.supply_intelligence.engine import analyze_medicine
 from app.modules.supply_intelligence.parallel import replay
-from app.modules.predictive_stockout.service import (
-    get_cached_panel, get_active_bundle
-)
-from app.modules.predictive_stockout.models import predict_pair_horizon
 
 
 def optimize_crisis(medicine_id, horizon=14, surge=2,
@@ -275,9 +272,12 @@ def optimize_crisis(medicine_id, horizon=14, surge=2,
         initial,demand,transfers,purchases,horizon
     )
 
-    assert spent <= budget_cents
-    assert all(v >= 0 for v in headroom.values())
-    assert all(v >= 0 for v in route_remaining.values())
+    if not (spent <= budget_cents):
+        raise RuntimeError('Invariant violated: spent <= budget_cents')
+    if not (all((v >= 0 for v in headroom.values()))):
+        raise RuntimeError('Invariant violated: all((v >= 0 for v in headroom.values()))')
+    if not (all((v >= 0 for v in route_remaining.values()))):
+        raise RuntimeError('Invariant violated: all((v >= 0 for v in route_remaining.values()))')
 
     affected = sorted({
         r["destination_facility_id"]

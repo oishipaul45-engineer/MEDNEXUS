@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
 import time
+from dataclasses import dataclass
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
 from typing import Any, Literal
 
 import numpy as np
@@ -662,9 +662,8 @@ def generate_dataset(
                 opening_qty = int(opening_mat[fi, mi])
 
                 # Strict conservation check in-flight
-                assert opening_qty + total_rec - fulfilled - exp_qty - out_trn == closing_qty, (
-                    f"Conservation mismatch at t={t}, fi={fi}, mi={mi}"
-                )
+                if not (opening_qty + total_rec - fulfilled - exp_qty - out_trn == closing_qty):
+                    raise RuntimeError(f'Conservation mismatch at t={t}, fi={fi}, mi={mi}')
 
                 daily_rows.append(
                     (
@@ -948,7 +947,7 @@ def generate_dataset(
                     len(daily_rows),
                     len(all_batches),
                     len(movements_rows),
-                    datetime.now(timezone.utc).isoformat(),
+                    datetime.now(UTC).isoformat(),
                     elapsed,
                     SIMULATION_NOTICE,
                 ),
