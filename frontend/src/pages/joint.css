@@ -1,1 +1,79 @@
-﻿.ja-panel{box-sizing:border-box;width:100%;min-width:0;padding:clamp(18px,4vw,44px);margin:24px 0;background:#f5eddf;color:#30251f;border:1px solid #b8a590;border-radius:12px}.ja-panel h2{font-family:Georgia,serif;font-size:clamp(28px,4vw,54px);margin:12px 0}.ja-controls,.ja-metrics{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:20px 0}.ja-controls label,.ja-metrics div{display:flex;flex-direction:column;gap:8px;flex:1;min-width:140px}.ja-controls input,.ja-controls select,.ja-controls button{padding:12px;border:1px solid #aa9380;border-radius:4px;background:#fffaf1;color:#30251f;max-width:100%}.ja-controls button{background:#852f24;color:white;cursor:pointer}.ja-metrics strong{font-size:24px}.ja-panel progress{width:100%;accent-color:#315b4c}.ja-panel details{margin:16px 0;border-top:1px solid #b8a590;padding:12px 0}.ja-panel summary{cursor:pointer}.ja-table{overflow:auto;max-height:320px}.ja-table table{width:100%;border-collapse:collapse}.ja-table td,.ja-table th{text-align:left;padding:10px;border-bottom:1px solid #d8cbbb}.ja-panel p{line-height:1.5}
+﻿.ja-panel {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 44px);
+  margin: 24px 0;
+  background: #f5eddf;
+  color: #30251f;
+  border: 1px solid #b8a590;
+  border-radius: 12px;
+}
+.ja-panel h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 4vw, 54px);
+  margin: 12px 0;
+}
+.ja-controls,
+.ja-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: end;
+  margin: 20px 0;
+}
+.ja-controls label,
+.ja-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 140px;
+}
+.ja-controls input,
+.ja-controls select,
+.ja-controls button {
+  padding: 12px;
+  border: 1px solid #aa9380;
+  border-radius: 4px;
+  background: #fffaf1;
+  color: #30251f;
+  max-width: 100%;
+}
+.ja-controls button {
+  background: #852f24;
+  color: white;
+  cursor: pointer;
+}
+.ja-metrics strong {
+  font-size: 24px;
+}
+.ja-panel progress {
+  width: 100%;
+  accent-color: #315b4c;
+}
+.ja-panel details {
+  margin: 16px 0;
+  border-top: 1px solid #b8a590;
+  padding: 12px 0;
+}
+.ja-panel summary {
+  cursor: pointer;
+}
+.ja-table {
+  overflow: auto;
+  max-height: 320px;
+}
+.ja-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ja-table td,
+.ja-table th {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #d8cbbb;
+}
+.ja-panel p {
+  line-height: 1.5;
+}

@@ -1,6 +1,6 @@
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import * as THREE from 'three';
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef, useState } from "react";
+import * as THREE from "three";
 
 function CapsuleAssembly({ pointer }: { pointer: { x: number; y: number } }) {
   const groupRef = useRef<THREE.Group>(null);
@@ -42,8 +42,16 @@ function CapsuleAssembly({ pointer }: { pointer: { x: number; y: number } }) {
     const elapsed = state.clock.getElapsedTime();
     const targetX = 0.28 + pointer.y * 0.22;
     const targetZ = -0.32 - pointer.x * 0.18;
-    g.rotation.x = THREE.MathUtils.lerp(g.rotation.x, targetX, Math.min(1, delta * 3.5));
-    g.rotation.z = THREE.MathUtils.lerp(g.rotation.z, targetZ, Math.min(1, delta * 3.5));
+    g.rotation.x = THREE.MathUtils.lerp(
+      g.rotation.x,
+      targetX,
+      Math.min(1, delta * 3.5),
+    );
+    g.rotation.z = THREE.MathUtils.lerp(
+      g.rotation.z,
+      targetZ,
+      Math.min(1, delta * 3.5),
+    );
     g.rotation.y += delta * 0.28;
     g.position.y = Math.sin(elapsed * 1.1) * 0.08;
   });
@@ -68,11 +76,19 @@ function CapsuleAssembly({ pointer }: { pointer: { x: number; y: number } }) {
       {/* Upper opaque Vermilion cap */}
       <mesh position={[0, 0.44, 0]}>
         <cylinderGeometry args={[0.71, 0.71, 0.86, 36]} />
-        <meshStandardMaterial color="#E94328" roughness={0.28} metalness={0.08} />
+        <meshStandardMaterial
+          color="#E94328"
+          roughness={0.28}
+          metalness={0.08}
+        />
       </mesh>
       <mesh position={[0, 0.87, 0]}>
         <sphereGeometry args={[0.71, 36, 20, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#E94328" roughness={0.28} metalness={0.08} />
+        <meshStandardMaterial
+          color="#E94328"
+          roughness={0.28}
+          metalness={0.08}
+        />
       </mesh>
 
       {/* Lower translucent Surgical Green / Porcelain core */}
@@ -87,7 +103,9 @@ function CapsuleAssembly({ pointer }: { pointer: { x: number; y: number } }) {
         />
       </mesh>
       <mesh position={[0, -0.86, 0]}>
-        <sphereGeometry args={[0.68, 36, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]} />
+        <sphereGeometry
+          args={[0.68, 36, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2]}
+        />
         <meshPhysicalMaterial
           color="#315B4C"
           transparent
@@ -100,17 +118,32 @@ function CapsuleAssembly({ pointer }: { pointer: { x: number; y: number } }) {
       {/* Precision calibration collar rings */}
       <mesh position={[0, 0.01, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.8, 0.022, 16, 64]} />
-        <meshStandardMaterial color="#191B19" roughness={0.3} metalness={0.65} />
+        <meshStandardMaterial
+          color="#191B19"
+          roughness={0.3}
+          metalness={0.65}
+        />
       </mesh>
       <mesh position={[0, -0.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.82, 0.01, 12, 64]} />
-        <meshStandardMaterial color="#E7B85C" roughness={0.25} metalness={0.75} />
+        <meshStandardMaterial
+          color="#E7B85C"
+          roughness={0.25}
+          metalness={0.75}
+        />
       </mesh>
 
       {/* Instanced micro-granules inside transparent lower chamber */}
-      <instancedMesh ref={granulesRef} args={[undefined, undefined, granuleTransforms.length]}>
+      <instancedMesh
+        ref={granulesRef}
+        args={[undefined, undefined, granuleTransforms.length]}
+      >
         <sphereGeometry args={[1, 14, 14]} />
-        <meshStandardMaterial color="#E7B85C" roughness={0.25} metalness={0.2} />
+        <meshStandardMaterial
+          color="#E7B85C"
+          roughness={0.25}
+          metalness={0.2}
+        />
       </instancedMesh>
     </group>
   );
@@ -121,11 +154,11 @@ export function CapsuleSculptureCanvas() {
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     setReducedMotion(mq.matches);
     const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
   }, []);
 
   return (
@@ -139,25 +172,26 @@ export function CapsuleSculptureCanvas() {
       }}
       onPointerLeave={() => setPointer({ x: 0, y: 0 })}
       style={{
-        width: '100%',
-        height: '100%',
-        minHeight: '420px',
-        position: 'relative',
-        background: 'radial-gradient(circle at 55% 45%, #272B27 0%, #191B19 72%)',
-        border: '1px solid var(--border-dark)',
-        borderRadius: '2px',
-        overflow: 'hidden',
+        width: "100%",
+        height: "100%",
+        minHeight: "420px",
+        position: "relative",
+        background:
+          "radial-gradient(circle at 55% 45%, #272B27 0%, #191B19 72%)",
+        border: "1px solid var(--border-dark)",
+        borderRadius: "2px",
+        overflow: "hidden",
       }}
       aria-label="Interactive 3D procedural pharmaceutical capsule sculpture"
     >
       <div
         className="mono-tag"
         style={{
-          position: 'absolute',
-          top: '1rem',
-          left: '1rem',
+          position: "absolute",
+          top: "1rem",
+          left: "1rem",
           zIndex: 2,
-          color: 'var(--ink-light-muted)',
+          color: "var(--ink-light-muted)",
         }}
       >
         FIG 01 // PROCEDURAL CAPSULE SPECIMEN — MOVE POINTER TO TILT
@@ -166,11 +200,19 @@ export function CapsuleSculptureCanvas() {
       <Canvas
         dpr={[1, 1.5]}
         camera={{ position: [0, 0.2, 4.4], fov: 38 }}
-        frameloop={reducedMotion ? 'demand' : 'always'}
+        frameloop={reducedMotion ? "demand" : "always"}
       >
         <ambientLight intensity={0.65} />
-        <directionalLight position={[4, 5, 4]} intensity={1.8} color="#FAF8F3" />
-        <directionalLight position={[-4, -2, 3]} intensity={0.85} color="#E7B85C" />
+        <directionalLight
+          position={[4, 5, 4]}
+          intensity={1.8}
+          color="#FAF8F3"
+        />
+        <directionalLight
+          position={[-4, -2, 3]}
+          intensity={0.85}
+          color="#E7B85C"
+        />
         <pointLight position={[0, 3, -3]} intensity={0.9} color="#E94328" />
         <CapsuleAssembly pointer={pointer} />
       </Canvas>
@@ -178,11 +220,11 @@ export function CapsuleSculptureCanvas() {
       <div
         className="mono-tag"
         style={{
-          position: 'absolute',
-          bottom: '0.85rem',
-          right: '1rem',
+          position: "absolute",
+          bottom: "0.85rem",
+          right: "1rem",
           zIndex: 2,
-          color: 'var(--ink-light-muted)',
+          color: "var(--ink-light-muted)",
         }}
       >
         FEFO · PROBABILISTIC FORECAST · KOLKATA 25-NODE GRAPH

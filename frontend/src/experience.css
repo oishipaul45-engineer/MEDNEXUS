@@ -1,9 +1,9 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+﻿@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 
 .mn-experience {
   min-height: 100vh;
-  background: #F3F0E8;
-  color: #191B19;
+  background: #f3f0e8;
+  color: #191b19;
 }
 
 .mn-navigation {
@@ -15,9 +15,9 @@
   justify-content: space-between;
   gap: 24px;
   padding: 18px 3.5vw;
-  background: rgba(243,240,232,.96);
+  background: rgba(243, 240, 232, 0.96);
   backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(25,27,25,.18);
+  border-bottom: 1px solid rgba(25, 27, 25, 0.18);
 }
 
 .mn-logo {
@@ -30,11 +30,11 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  color: #191B19;
+  color: #191b19;
 }
 
 .mn-logo-symbol {
-  background: #E94328;
+  background: #e94328;
   color: #fff;
   display: grid;
   place-items: center;
@@ -45,7 +45,7 @@
 }
 
 .mn-red {
-  color: #E94328;
+  color: #e94328;
 }
 
 .mn-navigation nav {
@@ -64,12 +64,12 @@
   font-weight: 500;
   cursor: pointer;
   padding: 8px 0;
-  transition: color .2s;
+  transition: color 0.2s;
 }
 
 .mn-navigation nav button:hover,
 .mn-navigation nav button.active {
-  color: #E94328;
+  color: #e94328;
 }
 
 .mn-navigation nav button.active::after {
@@ -79,14 +79,16 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: #E94328;
+  background: #e94328;
 }
 
 .mn-status {
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 10px 'IBM Plex Mono', monospace;
+  font:
+    10px "IBM Plex Mono",
+    monospace;
   white-space: nowrap;
 }
 
@@ -97,12 +99,12 @@
 }
 
 .mn-status .online {
-  background: #315B4C;
+  background: #315b4c;
   box-shadow: 0 0 0 4px #315b4c19;
 }
 
 .mn-status .offline {
-  background: #E94328;
+  background: #e94328;
 }
 
 .mn-demo-strip {
@@ -112,18 +114,20 @@
   flex-wrap: wrap;
   gap: 18px;
   padding: 18px 4vw;
-  background: #191B19;
-  color: #F3F0E8;
+  background: #191b19;
+  color: #f3f0e8;
 }
 
 .mn-demo-strip span {
-  font: 11px 'IBM Plex Mono', monospace;
-  color: #E7B85C;
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+  color: #e7b85c;
 }
 
 .mn-demo-strip button {
   padding: 10px 18px;
-  border: 1px solid #F3F0E855;
+  border: 1px solid #f3f0e855;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -136,24 +140,28 @@
   justify-content: center;
   align-items: center;
   gap: 24px;
-  font: 12px 'IBM Plex Mono', monospace;
+  font:
+    12px "IBM Plex Mono",
+    monospace;
   letter-spacing: 2px;
 }
 
 .mn-loader {
   width: 44px;
   height: 44px;
-  border: 2px solid #191B1920;
-  border-top-color: #E94328;
+  border: 2px solid #191b1920;
+  border-top-color: #e94328;
   border-radius: 50%;
-  animation: mn-spin .8s linear infinite;
+  animation: mn-spin 0.8s linear infinite;
 }
 
 @keyframes mn-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-@media(max-width: 1000px) {
+@media (max-width: 1000px) {
   .mn-navigation {
     flex-wrap: wrap;
   }
@@ -166,7 +174,7 @@
   }
 }
 
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .mn-loader {
     animation: none;
   }

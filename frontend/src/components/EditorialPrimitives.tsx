@@ -1,27 +1,31 @@
-import { AlertTriangle, Info, Play, ShieldAlert } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { AlertTriangle, Info, Play, ShieldAlert } from "lucide-react";
+import type { ReactNode } from "react";
 
 export type AppRouteId =
-  | 'landing'
-  | 'twin'
-  | 'future'
-  | 'expiry'
-  | 'redistribution'
-  | 'procurement'
-  | 'crisis'
-  | 'decision'
-  | 'impact';
+  | "landing"
+  | "twin"
+  | "future"
+  | "expiry"
+  | "redistribution"
+  | "procurement"
+  | "crisis"
+  | "decision"
+  | "impact";
 
-export const NAV_ITEMS: ReadonlyArray<{ id: AppRouteId; code: string; label: string }> = [
-  { id: 'landing', code: '00', label: 'Overview' },
-  { id: 'twin', code: '01', label: 'Digital Twin' },
-  { id: 'future', code: '02', label: 'Future' },
-  { id: 'expiry', code: '03', label: 'Expiry Rescue' },
-  { id: 'redistribution', code: '04', label: 'Redistribution' },
-  { id: 'procurement', code: '05', label: 'Procurement' },
-  { id: 'crisis', code: '06', label: 'Crisis Lab' },
-  { id: 'decision', code: '07', label: 'Decision Room' },
-  { id: 'impact', code: '08', label: 'Impact Lab' },
+export const NAV_ITEMS: ReadonlyArray<{
+  id: AppRouteId;
+  code: string;
+  label: string;
+}> = [
+  { id: "landing", code: "00", label: "Overview" },
+  { id: "twin", code: "01", label: "Digital Twin" },
+  { id: "future", code: "02", label: "Future" },
+  { id: "expiry", code: "03", label: "Expiry Rescue" },
+  { id: "redistribution", code: "04", label: "Redistribution" },
+  { id: "procurement", code: "05", label: "Procurement" },
+  { id: "crisis", code: "06", label: "Crisis Lab" },
+  { id: "decision", code: "07", label: "Decision Room" },
+  { id: "impact", code: "08", label: "Impact Lab" },
 ];
 
 export function TopNav({
@@ -39,7 +43,7 @@ export function TopNav({
         <button
           type="button"
           className="ed-brand"
-          onClick={() => onNavigate('landing')}
+          onClick={() => onNavigate("landing")}
           aria-label="MEDNEXUS Home"
         >
           <span className="ed-brand-mark">MEDNEXUS</span>
@@ -52,10 +56,17 @@ export function TopNav({
               key={item.id}
               type="button"
               className="ed-nav-btn"
-              aria-current={activeRoute === item.id ? 'page' : undefined}
+              aria-current={activeRoute === item.id ? "page" : undefined}
               onClick={() => onNavigate(item.id)}
             >
-              <span style={{ opacity: 0.55, marginRight: '0.28rem', fontFamily: 'var(--font-mono)', fontSize: '0.66rem' }}>
+              <span
+                style={{
+                  opacity: 0.55,
+                  marginRight: "0.28rem",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "0.66rem",
+                }}
+              >
                 {item.code}
               </span>
               {item.label}
@@ -64,7 +75,12 @@ export function TopNav({
         </nav>
 
         <div className="ed-nav-actions">
-          <button type="button" className="btn-vermilion" style={{ padding: '0.45rem 0.85rem', fontSize: '0.75rem' }} onClick={onStartJudgeDemo}>
+          <button
+            type="button"
+            className="btn-vermilion"
+            style={{ padding: "0.45rem 0.85rem", fontSize: "0.75rem" }}
+            onClick={onStartJudgeDemo}
+          >
             <Play size={13} strokeWidth={2} />
             Judge Demo
           </button>
@@ -108,22 +124,35 @@ export function PageHeader({
 export function HonestBanner({
   title,
   message,
-  variant = 'amber',
+  variant = "amber",
 }: {
   title: string;
   message: string;
-  variant?: 'amber' | 'critical';
+  variant?: "amber" | "critical";
 }) {
   return (
-    <div className={`honest-banner ${variant === 'critical' ? 'critical' : ''}`} role="note">
-      {variant === 'critical' ? (
-        <ShieldAlert size={18} strokeWidth={1.7} style={{ color: 'var(--vermilion)', flexShrink: 0, marginTop: '2px' }} />
+    <div
+      className={`honest-banner ${variant === "critical" ? "critical" : ""}`}
+      role="note"
+    >
+      {variant === "critical" ? (
+        <ShieldAlert
+          size={18}
+          strokeWidth={1.7}
+          style={{ color: "var(--vermilion)", flexShrink: 0, marginTop: "2px" }}
+        />
       ) : (
-        <AlertTriangle size={18} strokeWidth={1.7} style={{ color: '#9A6B16', flexShrink: 0, marginTop: '2px' }} />
+        <AlertTriangle
+          size={18}
+          strokeWidth={1.7}
+          style={{ color: "#9A6B16", flexShrink: 0, marginTop: "2px" }}
+        />
       )}
       <div>
-        <strong style={{ display: 'block', marginBottom: '0.15rem' }}>{title}</strong>
-        <span style={{ color: 'var(--carbon)', opacity: 0.9 }}>{message}</span>
+        <strong style={{ display: "block", marginBottom: "0.15rem" }}>
+          {title}
+        </strong>
+        <span style={{ color: "var(--carbon)", opacity: 0.9 }}>{message}</span>
       </div>
     </div>
   );
@@ -132,13 +161,13 @@ export function HonestBanner({
 export function RiskPill({ tier }: { tier: string }) {
   const norm = tier.toLowerCase();
   const cls =
-    norm === 'critical'
-      ? 'risk-critical'
-      : norm === 'high'
-        ? 'risk-high'
-        : norm === 'moderate'
-          ? 'risk-moderate'
-          : 'risk-low';
+    norm === "critical"
+      ? "risk-critical"
+      : norm === "high"
+        ? "risk-high"
+        : norm === "moderate"
+          ? "risk-moderate"
+          : "risk-low";
   return <span className={`risk-pill ${cls}`}>{norm}</span>;
 }
 
@@ -155,7 +184,7 @@ export function StateFeedback({
 }) {
   if (loading) {
     return (
-      <div className="panel" style={{ padding: '2rem', textAlign: 'center' }}>
+      <div className="panel" style={{ padding: "2rem", textAlign: "center" }}>
         <span className="mono-tag">LOADING LIVE BACKEND TELEMETRY...</span>
       </div>
     );
@@ -163,7 +192,11 @@ export function StateFeedback({
   if (error) {
     return (
       <div className="honest-banner critical" role="alert">
-        <ShieldAlert size={18} strokeWidth={1.7} style={{ color: 'var(--vermilion)', flexShrink: 0 }} />
+        <ShieldAlert
+          size={18}
+          strokeWidth={1.7}
+          style={{ color: "var(--vermilion)", flexShrink: 0 }}
+        />
         <div>
           <strong>API Request Error</strong>
           <div>{error}</div>
@@ -173,9 +206,23 @@ export function StateFeedback({
   }
   if (empty) {
     return (
-      <div className="panel" style={{ padding: '1.75rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-        <Info size={18} strokeWidth={1.6} style={{ color: 'var(--ink-muted)' }} />
-        <span>{emptyMessage ?? 'No matching records returned by backend.'}</span>
+      <div
+        className="panel"
+        style={{
+          padding: "1.75rem",
+          display: "flex",
+          alignItems: "center",
+          gap: "0.75rem",
+        }}
+      >
+        <Info
+          size={18}
+          strokeWidth={1.6}
+          style={{ color: "var(--ink-muted)" }}
+        />
+        <span>
+          {emptyMessage ?? "No matching records returned by backend."}
+        </span>
       </div>
     );
   }

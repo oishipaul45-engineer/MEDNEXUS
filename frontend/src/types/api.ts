@@ -50,7 +50,7 @@ export interface DatasetStatusResponse {
 export interface FacilityRecord {
   facility_id: string;
   name: string;
-  facility_type: 'warehouse' | 'hospital' | 'chc' | 'phc';
+  facility_type: "warehouse" | "hospital" | "chc" | "phc";
   zone: string;
   latitude: number;
   longitude: number;
@@ -83,7 +83,7 @@ export interface MedicineRecord {
   dosage_form: string;
   strength: string;
   unit_of_inventory: string;
-  criticality_level: 'vital' | 'essential' | 'necessary';
+  criticality_level: "vital" | "essential" | "necessary";
   storage_requirement: string;
   shelf_life_days: number;
   simulated_unit_cost_inr: number;
@@ -107,7 +107,7 @@ export interface InventoryBatchRecord {
   acquisition_cost_inr: number;
   storage_requirement: string;
   storage_compatible: boolean;
-  status: 'active' | 'depleted' | 'expired';
+  status: "active" | "depleted" | "expired";
 }
 
 export interface ExpiryBatchInfo {
@@ -146,7 +146,7 @@ export interface CrisisScenarioRecord {
   name: string;
   scenario_type: string;
   description: string;
-  severity: 'moderate' | 'high' | 'critical';
+  severity: "moderate" | "high" | "critical";
   start_day_offset: number;
   duration_days: number;
   affected_zones: string[];
@@ -407,7 +407,7 @@ export interface RiskItemRecord {
   reorder_point_units: number;
   recommended_safety_stock: number;
   risk_score: number;
-  risk_tier: 'critical' | 'high' | 'moderate' | 'low';
+  risk_tier: "critical" | "high" | "moderate" | "low";
   score_components: Record<string, number>;
 }
 

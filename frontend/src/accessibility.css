@@ -1,0 +1,70 @@
+.mn-skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  transform: translateY(-200%);
+  background: #fff;
+  color: #181818;
+  padding: 12px 20px;
+  z-index: 99999;
+  border: 2px solid currentColor;
+}
+.mn-skip-link:focus {
+  transform: translateY(0);
+}
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #16856b !important;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Accessible editorial text contrast */
+.ix-footer {
+  color: #59483c !important;
+  opacity: 1;
+}
+
+.ix-footer a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+@media (prefers-contrast: more) {
+  button,
+  input,
+  select,
+  textarea {
+    border-color: currentColor;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor !important;
+    outline-offset: 4px;
+  }
+}
+
+/* WCAG contrast correction for intelligence sector labels */
+#mn-main span > b {
+  color: #35271e !important;
+  background-color: #f5efe5;
+  opacity: 1 !important;
+}
+
+#mn-main .living-copy > small {
+  color: #49352a !important;
+  background-color: #f5efe5;
+  opacity: 1 !important;
+}
